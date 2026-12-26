@@ -1,0 +1,2667 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="author" content="Duy Thuong - THPT Le Thuy" />
+  <title>Kiểm tra định kỳ — Môn Vật lí 12 (Duy Thuong - THPT Le Thuy)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        processEscapes: true
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      startup: {
+        typeset: false,
+        ready: () => {
+          MathJax.startup.defaultReady();
+          const container = document.getElementById('questionsContainer');
+          if (container) MathJax.typesetPromise([container]).catch(() => {});
+        }
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #0f766e;
+      --brand-dark: #115e59;
+      --brand-soft: #f0fdfa;
+    }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body { touch-action: manipulation; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f4f6f8;
+      color: #0f172a;
+      margin: 0;
+    }
+    .brand-header { border-top: 4px solid var(--brand); }
+    .brand-btn-primary {
+      background-color: var(--brand);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    .brand-btn-primary:hover { background-color: var(--brand-dark); }
+    .brand-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+    .option-card {
+      min-height: 46px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .palette-btn { transition: transform 0.1s ease, background-color 0.15s ease; }
+    .palette-btn:active { transform: scale(0.94); }
+    .passage-box { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+    mjx-container { overflow-x: auto; overflow-y: hidden; max-width: 100%; vertical-align: middle; }
+    body.theme-sepia { background-color: #f4ecd8; color: #2c2416; }
+    body.theme-sepia .question-card,
+    body.theme-sepia aside,
+    body.theme-sepia header,
+    body.theme-sepia #resultBanner > div {
+      background-color: #fcf7ea !important;
+      border-color: #e2d5b5 !important;
+    }
+    .font-scale-sm #questionsContainer { font-size: 0.92rem; }
+    .font-scale-lg #questionsContainer { font-size: 1.12rem; }
+    .font-scale-xl #questionsContainer { font-size: 1.24rem; }
+    .anti-copy {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    .anti-copy textarea,
+    .anti-copy input {
+      -webkit-user-select: text !important;
+      -moz-user-select: text !important;
+      user-select: text !important;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.84rem;
+      background: #fff;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid #cbd5e1;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .data-table thead th { background: #f1f5f9; font-weight: 700; color: #0f172a; }
+    .data-table tbody tr:nth-child(even) td { background: #f8fafc; }
+    @media (max-width: 640px) {
+      input[type="text"], input[type="tel"], input[type="number"], input[type="password"], input[type="url"], select, textarea {
+        font-size: 16px !important; /* Prevent iOS auto-zoom */
+      }
+      .question-card { border-radius: 0.75rem; }
+    }
+    .mobile-safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      #resultBanner { display: block !important; max-width: 100% !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Student Login Gate (Read-Only: Phone Number + Name Only) -->
+  <div id="startOverlay" class="no-print fixed inset-0 z-40 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-slate-200">
+      <div class="bg-[#0f766e] px-5 py-4 text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-[11px] font-semibold uppercase tracking-wider opacity-90">Kiểm tra định kỳ THPT • Chương trình GDPT 2018</div>
+          <h2 class="text-base sm:text-xl font-extrabold mt-0.5 leading-tight">KIỂM TRA ĐỊNH KỲ — VẬT LÍ 12</h2>
+        </div>
+        <div class="w-12 h-11 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center font-extrabold text-xs shrink-0">
+          VL12
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="grid grid-cols-3 gap-2 text-center bg-slate-50 rounded-xl p-3 border border-slate-200">
+          <div>
+            <div id="startExamQCount" class="text-lg font-extrabold text-slate-900">25</div>
+            <div class="text-[11px] text-slate-500">Câu hỏi</div>
+          </div>
+          <div class="border-x border-slate-200">
+            <div id="startExamDuration" class="text-lg font-extrabold text-[#0f766e]">45 phút</div>
+            <div class="text-[11px] text-slate-500">Thời gian</div>
+          </div>
+          <div>
+            <div class="text-lg font-extrabold text-slate-900">1 lần</div>
+            <div class="text-[11px] text-slate-500">Giới hạn thi</div>
+          </div>
+        </div>
+
+        <div id="startExamTitleBox" class="text-xs sm:text-sm font-semibold text-slate-800 px-3 py-2 rounded-lg bg-slate-50 border border-slate-200"></div>
+
+        <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidateNameInput">
+                Họ và tên thí sinh <span class="text-rose-600">*</span>
+              </label>
+              <input id="candidateNameInput" type="text" autocomplete="name" placeholder="Nhập đầy đủ họ và tên..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidateClassInput">
+                Lớp <span class="text-slate-400 font-normal">(nếu có)</span>
+              </label>
+              <input id="candidateClassInput" type="text" maxlength="15" placeholder="VD: 12A1" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm uppercase focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" for="candidatePhoneInput">
+              Số điện thoại đăng nhập (10 số) <span class="text-rose-600">*</span>
+            </label>
+            <input id="candidatePhoneInput" type="tel" inputmode="tel" autocomplete="tel" maxlength="14" placeholder="Ví dụ: 0912345678" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono tracking-wide focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            <p class="text-[11px] text-slate-500 mt-1">Nhập đúng số điện thoại Việt Nam (bắt đầu bằng 03, 05, 07, 08 hoặc 09).</p>
+          </div>
+        </div>
+
+        <!-- Read-only Exam Rules (Not editable by students) -->
+        <div class="p-3 rounded-xl bg-teal-50/75 border border-teal-200 text-xs text-slate-700 space-y-1.5 leading-relaxed">
+          <div class="font-bold text-[#0f766e] uppercase tracking-wide text-[11px]">Quy chế phòng thi (cố định)</div>
+          <div>• <b>Mỗi số điện thoại chỉ được làm bài 1 lần duy nhất</b> (kiểm tra cả trên thiết bị và hệ thống).</div>
+          <div>• <b>Giám sát chuyển tab đang BẬT:</b> rời màn hình thi sẽ tự động khóa và nộp bài ngay.</div>
+          <div>• Kết quả và bài làm tự luận được tự động gửi về <b>Google Drive của giáo viên</b>.</div>
+          <div>• Thí sinh không có quyền chỉnh sửa cấu hình đề thi hoặc làm lại bài.</div>
+        </div>
+
+        <div id="startAttemptError" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-300 text-xs text-rose-800 font-semibold leading-relaxed"></div>
+
+        <button id="startExamBtn" type="button" class="brand-btn-primary w-full py-3 rounded-xl text-sm sm:text-base font-bold shadow-sm active:scale-[0.99] transition-transform">
+          Bắt đầu làm bài →
+        </button>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
+          <span>Tác giả: <strong class="text-slate-700">Duy Thuong - THPT Le Thuy</strong></span>
+          <button id="startAdminLinkBtn" type="button" class="text-slate-400 hover:text-[#0f766e] font-medium">🔒 Giáo viên</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab Switch Warning Modal -->
+  <div id="warningModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-amber-400 p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-2xl font-bold">!</div>
+      <h3 class="text-lg font-extrabold text-slate-900">Cảnh báo rời màn hình thi!</h3>
+      <p id="warningModalMsg" class="text-sm text-slate-600 leading-relaxed"></p>
+      <button id="ackWarningBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold text-white bg-amber-600 hover:bg-amber-700">
+        Tôi đã hiểu, quay lại làm bài
+      </button>
+    </div>
+  </div>
+
+  <!-- Disqualified / Kicked Out Modal -->
+  <div id="kickedModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border-2 border-[#0f766e] overflow-hidden">
+      <div class="bg-[#0f766e] px-5 py-4 text-white text-center">
+        <div class="text-xs font-semibold uppercase tracking-widest opacity-90">Vi phạm quy chế thi</div>
+        <h3 class="text-xl font-extrabold mt-1">BÀI THI ĐÃ TỰ ĐỘNG KHÓA</h3>
+      </div>
+      <div class="p-5 space-y-4 text-center">
+        <p id="kickedReasonText" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div id="kickedStatusBox" class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs font-semibold text-rose-800">
+          Mỗi số điện thoại chỉ được làm bài 1 lần duy nhất. Bài làm đã được ghi nhận và gửi về hệ thống giáo viên.
+        </div>
+        <button id="kickedCloseBtn" type="button" class="w-full py-2.5 rounded-lg text-sm font-bold brand-btn-primary">
+          Đóng thông báo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher PIN Modal -->
+  <div id="pinModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-xl max-w-sm w-full shadow-2xl border border-slate-200 p-5 space-y-3">
+      <h3 id="pinModalTitle" class="text-base font-bold text-slate-900">Xác thực Giáo viên</h3>
+      <p id="pinModalDesc" class="text-xs text-slate-600">Nhập mã PIN giáo viên để truy cập khu vực quản trị &amp; chấm điểm.</p>
+      <input id="pinVerifyInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Nhập mã PIN..." class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+      <p id="pinErrorMsg" class="hidden text-xs font-medium text-rose-600">Mã PIN không đúng.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="cancelPinBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium border border-slate-300 text-slate-700 hover:bg-slate-50">Hủy</button>
+        <button id="confirmPinBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold brand-btn-primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Admin Panel Modal (Hidden from students, PIN required) -->
+  <div id="adminModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] shadow-2xl border border-slate-200 flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-[#0f766e] text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold">Khu vực Giáo viên — Quản lý &amp; Đồng bộ Google Drive</h3>
+          <p class="text-xs text-teal-100">Thí sinh không thể truy cập hoặc chỉnh sửa mục này.</p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="text-teal-100 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-5 flex-1 text-xs">
+        <!-- Google Drive Webhook Config -->
+        <div class="p-3.5 rounded-xl bg-teal-50/70 border border-teal-200 space-y-2.5">
+          <div class="font-bold text-[#0f766e] uppercase tracking-wide">Kết nối Google Drive (Google Apps Script Web App)</div>
+          <p class="text-slate-600 leading-relaxed">
+            Để tất cả học sinh trên mọi máy tính/điện thoại tự động gửi bài về Google Drive của bạn, hãy dán URL Web App vào dòng <code class="px-1 py-0.5 bg-white rounded border border-teal-200 font-mono">driveWebhookUrl</code> trong file HTML rồi cập nhật GitHub. Bạn cũng có thể nhập thử ngay tại đây trên máy này:
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="adminWebhookInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-[#0f766e]" />
+            <button id="saveAdminWebhookBtn" type="button" class="px-3.5 py-2 rounded-lg brand-btn-primary font-bold whitespace-nowrap">Lưu &amp; Kiểm tra</button>
+          </div>
+          <div id="adminWebhookStatus" class="text-xs font-medium text-slate-600"></div>
+        </div>
+
+        <!-- Submitted Phones History on this device -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-slate-800 uppercase tracking-wide">Danh sách SĐT đã nộp trên thiết bị này</div>
+            <span id="adminAttemptCount" class="text-slate-500 font-semibold">0 thí sinh</span>
+          </div>
+          <div id="adminAttemptList" class="space-y-2 max-h-56 overflow-y-auto"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-slate-500">Chế độ giáo viên: được phép chuyển tab &amp; xem lời giải.</span>
+        <button id="doneAdminModalBtn" type="button" class="px-4 py-1.5 rounded-lg font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Calculator Floating Tool -->
+  <div id="calcPanel" class="no-print hidden fixed bottom-20 lg:bottom-4 right-3 left-3 sm:left-auto sm:right-4 z-40 sm:w-64 bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden">
+    <div class="bg-slate-900 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
+      <span>Máy tính mini</span>
+      <button id="closeCalcBtn" type="button" class="text-slate-300 hover:text-white px-1">✕</button>
+    </div>
+    <div class="p-2.5 space-y-2">
+      <input id="calcDisplay" type="text" readonly value="" placeholder="0" class="w-full px-2.5 py-2 rounded-lg bg-slate-100 border border-slate-200 text-right font-mono text-base font-bold text-slate-900" />
+      <div class="grid grid-cols-4 gap-1.5 text-xs font-bold" id="calcKeys">
+        <button type="button" data-key="C" class="py-2 rounded bg-rose-100 text-rose-700 hover:bg-rose-200">C</button>
+        <button type="button" data-key="(" class="py-2 rounded bg-slate-100 hover:bg-slate-200">(</button>
+        <button type="button" data-key=")" class="py-2 rounded bg-slate-100 hover:bg-slate-200">)</button>
+        <button type="button" data-key="/" class="py-2 rounded bg-slate-200 hover:bg-slate-300">÷</button>
+        <button type="button" data-key="7" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">7</button>
+        <button type="button" data-key="8" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">8</button>
+        <button type="button" data-key="9" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">9</button>
+        <button type="button" data-key="*" class="py-2 rounded bg-slate-200 hover:bg-slate-300">×</button>
+        <button type="button" data-key="4" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">4</button>
+        <button type="button" data-key="5" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">5</button>
+        <button type="button" data-key="6" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">6</button>
+        <button type="button" data-key="-" class="py-2 rounded bg-slate-200 hover:bg-slate-300">−</button>
+        <button type="button" data-key="1" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">1</button>
+        <button type="button" data-key="2" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">2</button>
+        <button type="button" data-key="3" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">3</button>
+        <button type="button" data-key="+" class="py-2 rounded bg-slate-200 hover:bg-slate-300">+</button>
+        <button type="button" data-key="0" class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">0</button>
+        <button type="button" data-key="." class="py-2 rounded bg-slate-50 border border-slate-200 hover:bg-slate-100">.</button>
+        <button type="button" data-key="DEL" class="py-2 rounded bg-slate-100 hover:bg-slate-200">⌫</button>
+        <button type="button" data-key="=" class="py-2 rounded brand-btn-primary">=</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scratchpad Floating Tool -->
+  <div id="scratchPanel" class="no-print hidden fixed bottom-20 lg:bottom-4 left-3 right-3 sm:right-auto sm:left-4 z-40 sm:w-80 bg-white rounded-xl shadow-2xl border border-slate-300 overflow-hidden">
+    <div class="bg-slate-900 text-white px-3 py-2 flex items-center justify-between text-xs font-bold">
+      <span>Giấy nháp nhanh</span>
+      <div class="flex items-center gap-2">
+        <button id="clearScratchBtn" type="button" class="text-[11px] text-rose-300 hover:text-rose-200">Xóa</button>
+        <button id="closeScratchBtn" type="button" class="text-slate-300 hover:text-white px-1">✕</button>
+      </div>
+    </div>
+    <textarea id="scratchTextarea" rows="7" placeholder="Ghi nháp công thức, tính toán nhanh..." class="w-full p-3 text-xs font-mono text-slate-800 bg-amber-50/40 focus:outline-none resize-y"></textarea>
+  </div>
+
+  <!-- Sticky Top Bar (Clean, Read-Only for Students) -->
+  <header class="no-print brand-header sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-5 min-h-[58px] py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div class="px-2 h-9 sm:h-10 rounded-lg bg-[#0f766e] text-white font-extrabold flex flex-col items-center justify-center leading-none shrink-0 shadow-xs">
+          <span class="text-[11px] sm:text-xs tracking-wide">VL12</span>
+          <span class="text-[8px] sm:text-[9px] font-semibold tracking-wider opacity-90">THPT</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-xs sm:text-sm md:text-base font-bold text-slate-900 leading-tight line-clamp-1">KIỂM TRA ĐỊNH KỲ — VẬT LÍ 12</h1>
+          <div class="flex items-center gap-2 text-[11px] text-slate-500">
+            <span id="candidateBadge" class="truncate font-medium text-slate-700">Chưa đăng nhập</span>
+            <span id="saveStatus" class="hidden xl:inline-flex items-center text-emerald-600 font-medium whitespace-nowrap shrink-0">• Đã lưu tạm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <span id="proctorStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-teal-50 text-[#0f766e] border-teal-200 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-[#0f766e] animate-pulse"></span>
+          <span id="proctorText">🔒 Giám sát: BẬT</span>
+        </span>
+
+        <div id="timerBox" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 font-mono text-sm sm:text-base font-bold tabular-nums" title="Thời gian làm bài còn lại">
+          <svg class="w-4 h-4 text-[#0f766e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" d="M12 7v5l3 2"></path>
+          </svg>
+          <span id="timerText">45:00</span>
+        </div>
+
+        <button id="fullscreenBtn" type="button" class="hidden md:inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50" title="Toàn màn hình">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-5h-4m4 0v4m0-4l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path>
+          </svg>
+        </button>
+
+        <button id="submitBtn" type="button" class="brand-btn-primary inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap shadow-xs">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+
+    <!-- Section Tabs Bar -->
+    <div class="bg-slate-50 border-t border-slate-200">
+      <div class="max-w-[1440px] mx-auto px-3 sm:px-5 flex items-center justify-between gap-2 overflow-x-auto py-1.5">
+        <nav id="sectionTabs" class="flex items-center gap-1.5 shrink-0" aria-label="Phần thi"></nav>
+        <div class="flex items-center gap-2.5 text-xs text-slate-600 shrink-0 pl-2">
+          <span id="violationCounterBadge" class="hidden px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-semibold">0 vi phạm</span>
+          <span id="progressSummary" class="font-semibold text-slate-700">0/25 đã làm</span>
+          <button id="mobilePaletteToggle" type="button" class="lg:hidden px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 font-medium hover:bg-slate-100">
+            Bảng câu
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Result & Drive Sync Banner (shown after submit) -->
+  <section id="resultBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
+            Đã nộp bài • Đã khóa chỉnh sửa
+          </span>
+          <h2 id="resultHeadline" class="text-lg sm:text-2xl font-bold text-slate-900">Đã nộp bài thành công</h2>
+          <p id="resultSubline" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="retryDriveUploadBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700">
+            ☁️ Thử gửi lại lên Google Drive
+          </button>
+          <button id="adminUnlockResultsBtn" type="button" class="hidden px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold brand-btn-primary shadow-xs">
+            🔒 Giáo viên xem điểm &amp; lời giải
+          </button>
+          <button id="reviewModeAllBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50">
+            Xem tất cả câu
+          </button>
+          <button id="reviewModeWrongBtn" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100">
+            Chỉ xem câu sai
+          </button>
+        </div>
+      </div>
+
+      <!-- Google Drive Sync Status Box -->
+      <div id="driveSyncBox" class="p-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2 bg-slate-50 border-slate-200 text-slate-700">
+        <span id="driveSyncText">⏳ Đang đồng bộ bài làm lên Google Drive...</span>
+        <a id="driveFileLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline font-semibold text-[#0f766e]">Mở file trên Google Drive ↗</a>
+      </div>
+
+      <div id="sectionBreakdown" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-slate-100"></div>
+      <div id="typeBreakdown" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+      <div id="violationReportBox" class="hidden p-3 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 space-y-1"></div>
+
+      <div id="adminExportBar" class="no-print hidden flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+        <div class="flex flex-wrap gap-2">
+          <button id="exportCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">
+            Xuất phiếu điểm (.csv)
+          </button>
+          <button id="printReportBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            In / Lưu PDF kết quả
+          </button>
+          <button id="adminUpdateDriveBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100">
+            ☁️ Cập nhật điểm tự luận lên Google Drive
+          </button>
+        </div>
+        <button id="openAdminPanelFromResultBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-teal-300 bg-teal-50 text-teal-800 hover:bg-teal-100">
+          ⚙️ Cài đặt Google Drive &amp; SĐT
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="max-w-[1440px] w-full mx-auto px-3 sm:px-5 pt-4 pb-24 lg:pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- Question Area -->
+    <section class="lg:col-span-8 xl:col-span-9 min-w-0 space-y-4">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button id="viewSingleBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition-colors">Từng câu</button>
+          <button id="viewListBtn" type="button" class="px-2.5 py-1 rounded-md font-medium border transition-colors">Danh sách phần</button>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded-md border border-slate-300 bg-white overflow-hidden">
+            <button id="fontDecBtn" type="button" class="px-2.5 py-1 hover:bg-slate-100 font-semibold text-slate-700" title="Giảm cỡ chữ">A-</button>
+            <button id="fontIncBtn" type="button" class="px-2.5 py-1 border-l border-slate-200 hover:bg-slate-100 font-semibold text-slate-700" title="Tăng cỡ chữ">A+</button>
+          </div>
+          <button id="themeToggleBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium">Nền dịu mắt</button>
+          <button id="soundToggleBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium">Âm báo: BẬT</button>
+          <button id="toggleCalcBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium">Máy tính</button>
+          <button id="toggleScratchBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-medium">Giấy nháp</button>
+        </div>
+      </div>
+
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Desktop Single Question Navigation -->
+      <div id="singleNavBar" class="no-print hidden lg:flex items-center justify-between gap-3 pt-1">
+        <button id="prevBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium bg-white border border-slate-300 text-slate-800 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Câu trước
+        </button>
+        <button id="flagCurrentBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium border transition-colors">
+          ☆ Đánh dấu xem lại
+        </button>
+        <button id="nextBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed">
+          Câu tiếp theo →
+        </button>
+      </div>
+    </section>
+
+    <!-- Question Palette Sidebar -->
+    <div id="mobilePaletteBackdrop" class="no-print hidden lg:hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-xs"></div>
+    <aside id="paletteSidebar" class="no-print hidden lg:block fixed inset-y-0 right-0 z-50 w-[86vw] max-w-sm lg:static lg:z-auto lg:w-auto lg:max-w-none lg:col-span-4 xl:col-span-3 lg:sticky lg:top-32 bg-white border-l lg:border border-slate-200 lg:rounded-xl shadow-2xl lg:shadow-sm p-4 space-y-4 overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="text-sm font-bold text-slate-900">Bảng câu hỏi</h2>
+          <span id="paletteFlagCount" class="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">0 đánh dấu</span>
+        </div>
+        <button id="closeMobilePaletteBtn" type="button" class="lg:hidden w-8 h-8 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center font-bold" aria-label="Đóng bảng câu">✕</button>
+      </div>
+
+      <div id="paletteFilterGroup" class="flex flex-wrap gap-1.5">
+        <button type="button" data-filter="all" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border">Tất cả</button>
+        <button type="button" data-filter="unanswered" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border">Chưa làm</button>
+        <button type="button" data-filter="flagged" class="filter-pill px-2.5 py-1 rounded text-xs font-medium border">Đánh dấu</button>
+      </div>
+
+      <div id="paletteGroups" class="space-y-4 max-h-[55vh] overflow-y-auto pr-1"></div>
+
+      <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border border-slate-300 bg-white inline-block"></span><span>Chưa làm</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-[#0f766e] inline-block"></span><span>Đã làm</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span><span>Đánh dấu</span></div>
+        <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-[#0f766e] bg-teal-50 inline-block"></span><span>Đang xem</span></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="no-print border-t border-slate-200 bg-white/80 text-center text-xs text-slate-500 py-3 px-4 mb-16 lg:mb-0 flex flex-wrap items-center justify-center gap-3">
+    <span>Tác giả: <strong class="text-slate-700">Duy Thuong - THPT Le Thuy</strong></span>
+    <span>•</span>
+    <button id="footerAdminBtn" type="button" class="text-slate-400 hover:text-[#0f766e] font-medium">🔒 Dành cho giáo viên</button>
+  </footer>
+
+  <!-- Sticky Mobile Bottom Action Bar (Thumb-friendly for Smartphones) -->
+  <nav id="mobileBottomBar" class="no-print lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-2px_10px_rgba(15,23,42,0.06)] mobile-safe-bottom px-2.5 pt-2" aria-label="Điều hướng nhanh trên điện thoại">
+    <div class="grid grid-cols-4 gap-1.5">
+      <button id="mPrevBtn" type="button" class="py-2.5 px-1 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-semibold active:scale-95 disabled:opacity-40">← Trước</button>
+      <button id="mPaletteBtn" type="button" class="py-2.5 px-1 rounded-lg border border-slate-300 bg-slate-50 text-slate-800 text-xs font-semibold active:scale-95">Câu 1/25</button>
+      <button id="mFlagBtn" type="button" class="py-2.5 px-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold active:scale-95">☆ Đánh dấu</button>
+      <button id="mNextBtn" type="button" class="py-2.5 px-1 rounded-lg brand-btn-primary text-xs font-bold active:scale-95 disabled:opacity-40">Tiếp →</button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="no-print fixed bottom-20 lg:bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] text-center px-4 py-2.5 rounded-lg bg-slate-900 text-white text-sm font-medium shadow-lg"></div>
+
+  <!-- Confirm Submit Modal -->
+  <div id="submitModal" class="no-print fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="bg-white rounded-xl max-w-md w-full shadow-xl border border-slate-200 p-5 space-y-4">
+      <div class="space-y-1">
+        <h3 id="submitModalTitle" class="text-lg font-bold text-slate-900">Xác nhận nộp bài?</h3>
+        <p class="text-sm text-slate-600">Sau khi nộp bài, đáp án sẽ bị <b>khóa vĩnh viễn</b> và tự động gửi về Google Drive của giáo viên. Bạn không thể làm lại bằng số điện thoại này.</p>
+      </div>
+      <div id="submitStats" class="grid grid-cols-3 gap-2 text-center"></div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelSubmitBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50">Quay lại làm tiếp</button>
+        <button id="confirmSubmitBtn" type="button" class="px-4 py-2 rounded-lg text-sm font-bold brand-btn-primary">Chắc chắn nộp bài</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =====================================================================
+    // CẤU HÌNH CỐ ĐỊNH CỦA GIÁO VIÊN (THÍ SINH KHÔNG THỂ CHỈNH SỬA)
+    // Dán URL Google Apps Script Web App của bạn vào driveWebhookUrl bên dưới
+    // =====================================================================
+    const APP_CONFIG = Object.freeze({
+      examId: "vatli12_ktdk_2026",
+      driveWebhookUrl: "", // <-- Dán URL https://script.google.com/macros/s/.../exec vào đây 1 lần duy nhất
+      maxWarnings: 0,      // 0 = rời tab là khóa & nộp bài ngay
+      shuffleQuestions: false,
+      adminPinHash: "e06e039e" // Mã PIN giáo viên mặc định: 1962 (đã băm ẩn)
+    });
+
+    const STORAGE_KEY = "exam_state_" + APP_CONFIG.examId + "_v2";
+    const ATTEMPTS_KEY = "exam_attempts_" + APP_CONFIG.examId + "_v2";
+    const WEBHOOK_LOCAL_KEY = "exam_drive_webhook_override_v2";
+
+    const DEFAULT_EXAM = Object.freeze({
+  "title": "Bài kiểm tra định kỳ — Môn Vật lí 12 (25 câu • 10 điểm)",
+  "durationMinutes": 45,
+  "sections": [
+    {
+      "id": "part1",
+      "name": "Phần I: Trắc nghiệm nhiều phương án lựa chọn (16 câu × 0,25đ = 4,0đ)",
+      "short": "Phần I"
+    },
+    {
+      "id": "part2",
+      "name": "Phần II: Câu trắc nghiệm đúng sai (2 câu × 1,0đ = 2,0đ)",
+      "short": "Phần II"
+    },
+    {
+      "id": "part3",
+      "name": "Phần III: Câu trắc nghiệm trả lời ngắn (4 câu × 0,25đ = 1,0đ)",
+      "short": "Phần III"
+    },
+    {
+      "id": "part4",
+      "name": "Phần IV: Tự luận (3 câu × 1,0đ = 3,0đ)",
+      "short": "Phần IV"
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1_q1",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong quá trình đẳng nhiệt của một lượng khí lí tưởng xác định, đại lượng nào sau đây <b>không đổi</b>?",
+      "options": [
+        "Thể tích \\(V\\).",
+        "Áp suất \\(p\\).",
+        "Tích \\(pV\\).",
+        "Khối lượng riêng."
+      ],
+      "answer": 2,
+      "explain": "Định luật Boyle: khi \\(T = \\text{const}\\) thì \\(pV = \\text{const}\\)."
+    },
+    {
+      "id": "p1_q2",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đơn vị của nhiệt dung riêng trong hệ SI là:",
+      "options": [
+        "\\(\\text{J/kg}\\).",
+        "\\(\\text{J/(kg}\\cdot\\text{K)}\\).",
+        "\\(\\text{J/K}\\).",
+        "\\(\\text{W/m}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(c = \\frac{Q}{m\\Delta T}\\) có đơn vị \\(\\text{J/(kg}\\cdot\\text{K)}\\)."
+    },
+    {
+      "id": "p1_q3",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Ở \\(27^\\circ\\text{C}\\), nhiệt độ tuyệt đối tương ứng là:",
+      "options": [
+        "\\(246\\,\\text{K}\\).",
+        "\\(300\\,\\text{K}\\).",
+        "\\(327\\,\\text{K}\\).",
+        "\\(273\\,\\text{K}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(T = 27 + 273 = 300\\,\\text{K}\\)."
+    },
+    {
+      "id": "p1_q4",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hệ thức đúng của nguyên lí I nhiệt động lực học (quy ước \\(Q\\), \\(A\\) là nhiệt lượng và công hệ nhận được) là:",
+      "options": [
+        "\\(\\Delta U = A - Q\\).",
+        "\\(\\Delta U = A + Q\\).",
+        "\\(\\Delta U = Q - A\\).",
+        "\\(\\Delta U = -A - Q\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(\\Delta U = A + Q\\)."
+    },
+    {
+      "id": "p1_q5",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sự chuyển trực tiếp từ thể rắn sang thể khí gọi là:",
+      "options": [
+        "Nóng chảy.",
+        "Ngưng tụ.",
+        "Thăng hoa.",
+        "Bay hơi."
+      ],
+      "answer": 2,
+      "explain": "Rắn chuyển thẳng sang khí là sự thăng hoa."
+    },
+    {
+      "id": "p1_q6",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong hệ tọa độ \\((p, V)\\), đường đẳng nhiệt của khí lí tưởng là:",
+      "options": [
+        "Đường thẳng đi qua gốc tọa độ.",
+        "Đường thẳng song song trục \\(OV\\).",
+        "Nhánh hyperbol.",
+        "Đường parabol."
+      ],
+      "answer": 2,
+      "explain": "Vì \\(p = \\frac{\\text{const}}{V}\\) nên đồ thị là nhánh hyperbol."
+    },
+    {
+      "id": "p1_q7",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đơn vị SI của cảm ứng từ \\(\\vec{B}\\) là:",
+      "options": [
+        "Vêbe (Wb).",
+        "Tesla (T).",
+        "Henri (H).",
+        "Jun (J)."
+      ],
+      "answer": 1,
+      "explain": "Cảm ứng từ đo bằng Tesla (T)."
+    },
+    {
+      "id": "p1_q8",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đoạn dây dài \\(\\ell\\) mang dòng điện \\(I\\) đặt vuông góc với \\(\\vec{B}\\). Lực từ tác dụng lên đoạn dây có độ lớn:",
+      "options": [
+        "\\(F = BI\\ell\\).",
+        "\\(F = \\frac{BI}{\\ell}\\).",
+        "\\(F = 0\\).",
+        "\\(F = BI\\ell^2\\)."
+      ],
+      "answer": 0,
+      "explain": "\\(F = BI\\ell\\sin 90^\\circ = BI\\ell\\)."
+    },
+    {
+      "id": "p1_q9",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Từ thông qua một khung dây phẳng diện tích \\(S\\) đặt trong từ trường đều \\(\\vec{B}\\) là:",
+      "options": [
+        "\\(\\Phi = BS\\sin\\alpha\\).",
+        "\\(\\Phi = BS\\cos\\alpha\\).",
+        "\\(\\Phi = BS\\tan\\alpha\\).",
+        "\\(\\Phi = \\frac{B}{S}\\cos\\alpha\\)."
+      ],
+      "answer": 1,
+      "explain": "Với \\(\\alpha = (\\vec{n}, \\vec{B})\\), \\(\\Phi = BS\\cos\\alpha\\)."
+    },
+    {
+      "id": "p1_q10",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sóng điện từ trong chân không là:",
+      "options": [
+        "Sóng dọc.",
+        "Sóng ngang.",
+        "Sóng cơ học.",
+        "Không truyền được."
+      ],
+      "answer": 1,
+      "explain": "Sóng điện từ là sóng ngang và truyền được trong chân không."
+    },
+    {
+      "id": "p1_q11",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hạt nhân \\(^{14}_{6}\\text{C}\\) có số neutron bằng:",
+      "options": [
+        "6.",
+        "8.",
+        "14.",
+        "20."
+      ],
+      "answer": 1,
+      "explain": "\\(N = A - Z = 14 - 6 = 8\\)."
+    },
+    {
+      "id": "p1_q12",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Tia \\(\\beta^-\\) có bản chất là dòng các hạt:",
+      "options": [
+        "Electron.",
+        "Proton.",
+        "Neutron.",
+        "Hạt nhân Heli."
+      ],
+      "answer": 0,
+      "explain": "Tia \\(\\beta^-\\) là dòng electron (\\(^{0}_{-1}e\\))."
+    },
+    {
+      "id": "p1_q13",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đại lượng đặc trưng cho mức độ bền vững của hạt nhân là:",
+      "options": [
+        "Số khối \\(A\\).",
+        "Số proton \\(Z\\).",
+        "Năng lượng liên kết riêng.",
+        "Khối lượng hạt nhân."
+      ],
+      "answer": 2,
+      "explain": "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền vững."
+    },
+    {
+      "id": "p1_q14",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hệ thức liên hệ giữa chu kì bán rã \\(T\\) và hằng số phóng xạ \\(\\lambda\\) là:",
+      "options": [
+        "\\(T = \\frac{\\ln 2}{\\lambda}\\).",
+        "\\(T = \\lambda\\ln 2\\).",
+        "\\(T = \\frac{1}{\\lambda}\\).",
+        "\\(\\lambda = T\\ln 2\\)."
+      ],
+      "answer": 0,
+      "explain": "\\(T = \\frac{\\ln 2}{\\lambda}\\)."
+    },
+    {
+      "id": "p1_q15",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Truyền nhiệt lượng \\(200\\,\\text{J}\\) cho khối khí, khí thực hiện công \\(80\\,\\text{J}\\). Độ biến thiên nội năng của khí là:",
+      "options": [
+        "\\(280\\,\\text{J}\\).",
+        "\\(120\\,\\text{J}\\).",
+        "\\(-120\\,\\text{J}\\).",
+        "\\(80\\,\\text{J}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(\\Delta U = A + Q = -80 + 200 = 120\\,\\text{J}\\)."
+    },
+    {
+      "id": "p1_q16",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Máy biến áp lí tưởng có \\(N_1 = 1000\\) vòng, \\(N_2 = 200\\) vòng, đặt \\(U_1 = 220\\,\\text{V}\\) thì \\(U_2\\) bằng:",
+      "options": [
+        "\\(1100\\,\\text{V}\\).",
+        "\\(44\\,\\text{V}\\).",
+        "\\(22\\,\\text{V}\\).",
+        "\\(88\\,\\text{V}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(U_2 = U_1 \\frac{N_2}{N_1} = 220 \\cdot \\frac{200}{1000} = 44\\,\\text{V}\\)."
+    },
+    {
+      "id": "p2_q1",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "passageTitle": "Thí nghiệm đun nóng nước bằng ấm siêu tốc",
+      "passage": "Một ấm siêu tốc công suất \\(P = 1400\\,\\text{W}\\) đun \\(1{,}0\\,\\text{kg}\\) nước từ \\(20^\\circ\\text{C}\\) đến \\(100^\\circ\\text{C}\\). Nhiệt dung riêng của nước \\(c = 4200\\,\\text{J/(kg}\\cdot\\text{K)}\\), bỏ qua hao phí.",
+      "prompt": "Xét tính Đúng/Sai của từng mệnh đề sau (mỗi ý đúng 0,25 điểm):",
+      "statements": [
+        {
+          "text": "Độ tăng nhiệt độ của nước là \\(80\\,\\text{K}\\).",
+          "answer": true
+        },
+        {
+          "text": "Nhiệt lượng nước thu vào là \\(336\\,\\text{kJ}\\).",
+          "answer": true
+        },
+        {
+          "text": "Thời gian đun sôi nước là \\(4\\,\\text{phút}\\).",
+          "answer": true
+        },
+        {
+          "text": "Nếu có hao phí nhiệt ra môi trường thì thời gian đun sôi ngắn hơn \\(4\\,\\text{phút}\\).",
+          "answer": false
+        }
+      ],
+      "explain": "\\(Q = 1{,}0 \\cdot 4200 \\cdot 80 = 336\\,\\text{kJ}\\); \\(t = Q/P = 240\\,\\text{s} = 4\\,\\text{phút}\\). Có hao phí thì thời gian dài hơn."
+    },
+    {
+      "id": "p2_q2",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "passageTitle": "Nén đẳng nhiệt một lượng khí lí tưởng",
+      "passage": "Một xi lanh chứa \\(4\\,\\text{lít}\\) khí lí tưởng ở \\(p_1 = 1{,}5\\,\\text{atm}\\), \\(t = 27^\\circ\\text{C}\\). Nén chậm để thể tích còn \\(1{,}5\\,\\text{lít}\\) ở nhiệt độ không đổi.",
+      "prompt": "Xét tính Đúng/Sai của từng mệnh đề sau (mỗi ý đúng 0,25 điểm):",
+      "statements": [
+        {
+          "text": "Quá trình này tuân theo định luật Boyle.",
+          "answer": true
+        },
+        {
+          "text": "Áp suất sau khi nén là \\(p_2 = 4{,}0\\,\\text{atm}\\).",
+          "answer": true
+        },
+        {
+          "text": "Động năng tịnh tiến trung bình của phân tử khí tăng lên.",
+          "answer": false
+        },
+        {
+          "text": "Mật độ phân tử khí tăng khi thể tích giảm.",
+          "answer": true
+        }
+      ],
+      "explain": "\\(p_2 = \\frac{1{,}5 \\cdot 4}{1{,}5} = 4{,}0\\,\\text{atm}\\). Vì \\(T\\) không đổi nên động năng tịnh tiến trung bình không đổi."
+    },
+    {
+      "id": "p3_q1",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Tính nhiệt lượng (đơn vị kJ) cần để làm nóng chảy hoàn toàn \\(0{,}5\\,\\text{kg}\\) nước đá ở \\(0^\\circ\\text{C}\\) (\\(\\lambda = 3{,}34\\cdot 10^5\\,\\text{J/kg}\\)).",
+      "placeholder": "Ví dụ: 167",
+      "answer": [
+        "167"
+      ],
+      "numericTolerance": 0.5,
+      "explain": "\\(Q = m\\lambda = 0{,}5 \\cdot 3{,}34\\cdot 10^5 = 167\\,\\text{kJ}\\)."
+    },
+    {
+      "id": "p3_q2",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một lượng khí lí tưởng có thể tích \\(6\\,\\text{lít}\\) ở \\(300\\,\\text{K}\\). Nung nóng đẳng áp đến \\(400\\,\\text{K}\\). Thể tích khí lúc sau bằng bao nhiêu lít?",
+      "placeholder": "Nhập số...",
+      "answer": [
+        "8"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(V_2 = 6 \\cdot \\frac{400}{300} = 8\\,\\text{lít}\\)."
+    },
+    {
+      "id": "p3_q3",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Đoạn dây dài \\(0{,}4\\,\\text{m}\\) mang dòng điện \\(5\\,\\text{A}\\) đặt vuông góc trong từ trường đều \\(0{,}2\\,\\text{T}\\). Độ lớn lực từ bằng bao nhiêu N?",
+      "placeholder": "Ví dụ: 0,4",
+      "answer": [
+        "0.4",
+        "0,4"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(F = BI\\ell = 0{,}2 \\cdot 5 \\cdot 0{,}4 = 0{,}4\\,\\text{N}\\)."
+    },
+    {
+      "id": "p3_q4",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Từ thông qua một vòng dây giảm đều từ \\(0{,}6\\,\\text{Wb}\\) xuống \\(0{,}1\\,\\text{Wb}\\) trong \\(0{,}2\\,\\text{s}\\). Suất điện động cảm ứng có độ lớn bao nhiêu V?",
+      "placeholder": "Ví dụ: 2,5",
+      "answer": [
+        "2.5",
+        "2,5"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(|e_c| = \\frac{|0{,}1 - 0{,}6|}{0{,}2} = 2{,}5\\,\\text{V}\\)."
+    },
+    {
+      "id": "p4_q1",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một bình kín chứa \\(2\\,\\text{mol}\\) khí lí tưởng ở nhiệt độ \\(27^\\circ\\text{C}\\) và áp suất \\(p_1 = 2\\cdot 10^5\\,\\text{Pa}\\). Nung nóng đẳng tích khí đến nhiệt độ \\(127^\\circ\\text{C}\\). Tính áp suất \\(p_2\\) của khí và nêu rõ quá trình đã áp dụng.",
+      "placeholder": "Trình bày tóm tắt, công thức áp dụng và đáp số...",
+      "explain": "Đổi: \\(T_1 = 300\\,\\text{K}\\), \\(T_2 = 400\\,\\text{K}\\) (0,25đ). Quá trình đẳng tích: \\(\\frac{p_1}{T_1} = \\frac{p_2}{T_2}\\) (0,25đ). Thay số: \\(p_2 = 2\\cdot 10^5 \\cdot \\frac{400}{300} \\approx 2{,}67\\cdot 10^5\\,\\text{Pa}\\) (0,5đ)."
+    },
+    {
+      "id": "p4_q2",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một khung dây gồm \\(N = 50\\) vòng, diện tích mỗi vòng \\(S = 100\\,\\text{cm}^2\\) đặt vuông góc với vectơ cảm ứng từ \\(\\vec{B}\\) của từ trường đều. Trong \\(0{,}1\\,\\text{s}\\), cảm ứng từ tăng đều từ \\(0\\) đến \\(0{,}4\\,\\text{T}\\). Tính độ biến thiên từ thông và độ lớn suất điện động cảm ứng trong khung.",
+      "placeholder": "Trình bày công thức tính ΔΦ và |ec|...",
+      "explain": "Đổi \\(S = 0{,}01\\,\\text{m}^2\\). \\(\\Delta\\Phi = N \\cdot \\Delta B \\cdot S = 50 \\cdot 0{,}4 \\cdot 0{,}01 = 0{,}2\\,\\text{Wb}\\) (0,5đ). \\(|e_c| = \\frac{|\\Delta\\Phi|}{\\Delta t} = \\frac{0{,}2}{0{,}1} = 2\\,\\text{V}\\) (0,5đ)."
+    },
+    {
+      "id": "p4_q3",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Ban đầu có \\(m_0 = 8\\,\\text{g}\\) chất phóng xạ có chu kì bán rã \\(T = 4\\,\\text{ngày}\\). Tính khối lượng chất phóng xạ <b>còn lại</b> và khối lượng <b>đã bị phân rã</b> sau thời gian \\(t = 12\\,\\text{ngày}\\).",
+      "placeholder": "Trình bày công thức và kết quả cho cả hai ý...",
+      "explain": "Ta có \\(t = 12\\,\\text{ngày} = 3T\\) (0,25đ). Khối lượng còn lại: \\(m = m_0 \\cdot 2^{-t/T} = 8 \\cdot 2^{-3} = 1\\,\\text{g}\\) (0,5đ). Khối lượng đã phân rã: \\(\\Delta m = m_0 - m = 7\\,\\text{g}\\) (0,25đ)."
+    }
+  ]
+});
+
+    const ESSAY_SYMBOLS = ["Δ", "Φ", "α", "β", "γ", "λ", "Ω", "μ", "π", "≈", "×", "÷", "°C", "→", "²", "³", "₁", "₂"];
+
+    function hashPin(pinStr) {
+      const s = "VL_THPT_LT_2026::" + String(pinStr || "").trim();
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return h.toString(16).padStart(8, "0");
+    }
+
+    function getDriveWebhookUrl() {
+      if (APP_CONFIG.driveWebhookUrl && APP_CONFIG.driveWebhookUrl.trim().startsWith("https://")) {
+        return APP_CONFIG.driveWebhookUrl.trim();
+      }
+      try {
+        const localUrl = localStorage.getItem(WEBHOOK_LOCAL_KEY) || "";
+        if (localUrl.trim().startsWith("https://")) return localUrl.trim();
+      } catch (e) {}
+      return "";
+    }
+
+    function normalizePhone(raw) {
+      let s = String(raw || "").replace(/[^0-9+]/g, "");
+      if (s.startsWith("+84")) s = "0" + s.slice(3);
+      else if (s.startsWith("84") && s.length === 11) s = "0" + s.slice(2);
+      return s;
+    }
+
+    function isValidVietnamPhone(phone) {
+      return /^0(3|5|7|8|9)\d{8}$/.test(normalizePhone(phone));
+    }
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    let exam = deepClone(DEFAULT_EXAM);
+    let state = createInitialState(exam);
+    let timerInterval = null;
+    let toastTimer = null;
+
+    function createInitialState(examObj) {
+      return {
+        answers: {},
+        flags: {},
+        leftSec: (examObj.durationMinutes || 45) * 60,
+        submitted: false,
+        activeSection: "all",
+        currentIndex: 0,
+        viewMode: "single",
+        paletteFilter: "all",
+        reviewOnlyWrong: false,
+        examStarted: false,
+        candidateName: "",
+        candidateClass: "",
+        candidatePhone: "",
+        isAdminSession: false,
+        violations: 0,
+        kickedOut: false,
+        kickReason: "",
+        kickTime: "",
+        violationLog: [],
+        fontScale: 1,
+        sepiaTheme: false,
+        soundEnabled: true,
+        scratchText: "",
+        warned15m: false,
+        warned5m: false,
+        essayScores: {},
+        driveUploaded: false,
+        driveFileUrl: "",
+        submittedAt: ""
+      };
+    }
+
+    const els = {
+      startOverlay: document.getElementById("startOverlay"),
+      startExamQCount: document.getElementById("startExamQCount"),
+      startExamDuration: document.getElementById("startExamDuration"),
+      startExamTitleBox: document.getElementById("startExamTitleBox"),
+      candidateNameInput: document.getElementById("candidateNameInput"),
+      candidateClassInput: document.getElementById("candidateClassInput"),
+      candidatePhoneInput: document.getElementById("candidatePhoneInput"),
+      startAttemptError: document.getElementById("startAttemptError"),
+      startExamBtn: document.getElementById("startExamBtn"),
+      startAdminLinkBtn: document.getElementById("startAdminLinkBtn"),
+      footerAdminBtn: document.getElementById("footerAdminBtn"),
+      candidateBadge: document.getElementById("candidateBadge"),
+      saveStatus: document.getElementById("saveStatus"),
+      proctorStatusPill: document.getElementById("proctorStatusPill"),
+      proctorText: document.getElementById("proctorText"),
+      timerBox: document.getElementById("timerBox"),
+      timerText: document.getElementById("timerText"),
+      fullscreenBtn: document.getElementById("fullscreenBtn"),
+      submitBtn: document.getElementById("submitBtn"),
+      sectionTabs: document.getElementById("sectionTabs"),
+      violationCounterBadge: document.getElementById("violationCounterBadge"),
+      progressSummary: document.getElementById("progressSummary"),
+      mobilePaletteToggle: document.getElementById("mobilePaletteToggle"),
+      paletteSidebar: document.getElementById("paletteSidebar"),
+      mobilePaletteBackdrop: document.getElementById("mobilePaletteBackdrop"),
+      closeMobilePaletteBtn: document.getElementById("closeMobilePaletteBtn"),
+      paletteFlagCount: document.getElementById("paletteFlagCount"),
+      paletteFilterGroup: document.getElementById("paletteFilterGroup"),
+      paletteGroups: document.getElementById("paletteGroups"),
+      viewSingleBtn: document.getElementById("viewSingleBtn"),
+      viewListBtn: document.getElementById("viewListBtn"),
+      fontDecBtn: document.getElementById("fontDecBtn"),
+      fontIncBtn: document.getElementById("fontIncBtn"),
+      themeToggleBtn: document.getElementById("themeToggleBtn"),
+      soundToggleBtn: document.getElementById("soundToggleBtn"),
+      toggleCalcBtn: document.getElementById("toggleCalcBtn"),
+      closeCalcBtn: document.getElementById("closeCalcBtn"),
+      calcPanel: document.getElementById("calcPanel"),
+      calcDisplay: document.getElementById("calcDisplay"),
+      calcKeys: document.getElementById("calcKeys"),
+      toggleScratchBtn: document.getElementById("toggleScratchBtn"),
+      closeScratchBtn: document.getElementById("closeScratchBtn"),
+      clearScratchBtn: document.getElementById("clearScratchBtn"),
+      scratchPanel: document.getElementById("scratchPanel"),
+      scratchTextarea: document.getElementById("scratchTextarea"),
+      questionsContainer: document.getElementById("questionsContainer"),
+      singleNavBar: document.getElementById("singleNavBar"),
+      prevBtn: document.getElementById("prevBtn"),
+      nextBtn: document.getElementById("nextBtn"),
+      flagCurrentBtn: document.getElementById("flagCurrentBtn"),
+      mPrevBtn: document.getElementById("mPrevBtn"),
+      mNextBtn: document.getElementById("mNextBtn"),
+      mFlagBtn: document.getElementById("mFlagBtn"),
+      mPaletteBtn: document.getElementById("mPaletteBtn"),
+      toast: document.getElementById("toast"),
+      submitModal: document.getElementById("submitModal"),
+      submitStats: document.getElementById("submitStats"),
+      cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+      confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+      warningModal: document.getElementById("warningModal"),
+      warningModalMsg: document.getElementById("warningModalMsg"),
+      ackWarningBtn: document.getElementById("ackWarningBtn"),
+      kickedModal: document.getElementById("kickedModal"),
+      kickedReasonText: document.getElementById("kickedReasonText"),
+      kickedCloseBtn: document.getElementById("kickedCloseBtn"),
+      pinModal: document.getElementById("pinModal"),
+      pinModalTitle: document.getElementById("pinModalTitle"),
+      pinModalDesc: document.getElementById("pinModalDesc"),
+      pinVerifyInput: document.getElementById("pinVerifyInput"),
+      pinErrorMsg: document.getElementById("pinErrorMsg"),
+      cancelPinBtn: document.getElementById("cancelPinBtn"),
+      confirmPinBtn: document.getElementById("confirmPinBtn"),
+      adminModal: document.getElementById("adminModal"),
+      closeAdminModalBtn: document.getElementById("closeAdminModalBtn"),
+      doneAdminModalBtn: document.getElementById("doneAdminModalBtn"),
+      adminWebhookInput: document.getElementById("adminWebhookInput"),
+      saveAdminWebhookBtn: document.getElementById("saveAdminWebhookBtn"),
+      adminWebhookStatus: document.getElementById("adminWebhookStatus"),
+      adminAttemptCount: document.getElementById("adminAttemptCount"),
+      adminAttemptList: document.getElementById("adminAttemptList"),
+      resultBanner: document.getElementById("resultBanner"),
+      resultHeadline: document.getElementById("resultHeadline"),
+      resultSubline: document.getElementById("resultSubline"),
+      retryDriveUploadBtn: document.getElementById("retryDriveUploadBtn"),
+      adminUnlockResultsBtn: document.getElementById("adminUnlockResultsBtn"),
+      reviewModeAllBtn: document.getElementById("reviewModeAllBtn"),
+      reviewModeWrongBtn: document.getElementById("reviewModeWrongBtn"),
+      driveSyncBox: document.getElementById("driveSyncBox"),
+      driveSyncText: document.getElementById("driveSyncText"),
+      driveFileLink: document.getElementById("driveFileLink"),
+      sectionBreakdown: document.getElementById("sectionBreakdown"),
+      typeBreakdown: document.getElementById("typeBreakdown"),
+      violationReportBox: document.getElementById("violationReportBox"),
+      adminExportBar: document.getElementById("adminExportBar"),
+      exportCsvBtn: document.getElementById("exportCsvBtn"),
+      printReportBtn: document.getElementById("printReportBtn"),
+      adminUpdateDriveBtn: document.getElementById("adminUpdateDriveBtn"),
+      openAdminPanelFromResultBtn: document.getElementById("openAdminPanelFromResultBtn")
+    };
+
+    const esc = (s) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add("hidden"), 2600);
+    }
+
+    function playBeep(freq, ms) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq || 660;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close && ctx.close(); }, ms || 200);
+      } catch (e) {}
+    }
+
+    function typesetMath(targetEl) {
+      if (!targetEl) return;
+      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+        window.MathJax.startup.promise.then(() => {
+          if (window.MathJax.typesetClear) window.MathJax.typesetClear([targetEl]);
+          return window.MathJax.typesetPromise([targetEl]);
+        }).catch(() => {});
+      }
+    }
+
+    // Local Storage (Attempts locked by Phone Number)
+    function readAttempts() {
+      try {
+        const raw = localStorage.getItem(ATTEMPTS_KEY);
+        const obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) { return {}; }
+    }
+
+    function writeAttempts(obj) {
+      try { localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(obj)); } catch (e) {}
+    }
+
+    function recordCompletedPhone(phone, info) {
+      const key = normalizePhone(phone);
+      if (!key) return;
+      const all = readAttempts();
+      all[key] = info;
+      writeAttempts(all);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ state }));
+        if (els.saveStatus) els.saveStatus.textContent = "• Đã lưu tạm";
+      } catch (e) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.state) {
+          state = Object.assign(createInitialState(exam), parsed.state);
+          if (state.currentIndex >= exam.questions.length) state.currentIndex = 0;
+        }
+      } catch (e) {}
+    }
+
+    // Cloud Check via JSONP (works on https:// GitHub Pages AND local file://!)
+    function checkCloudPhoneAttempt(phone) {
+      const url = getDriveWebhookUrl();
+      if (!url) return Promise.resolve({ checked: false, alreadySubmitted: false });
+
+      return new Promise((resolve) => {
+        const cbName = "__vlCheckCb_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        let settled = false;
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve({ checked: false, alreadySubmitted: false });
+        }, 6500);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = (res) => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve({
+            checked: true,
+            alreadySubmitted: Boolean(res && res.alreadySubmitted),
+            submittedAt: (res && res.submittedAt) || "",
+            hoTen: (res && res.hoTen) || ""
+          });
+        };
+
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          resolve({ checked: false, alreadySubmitted: false });
+        };
+
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}action=check&examId=${encodeURIComponent(APP_CONFIG.examId)}&phone=${encodeURIComponent(normalizePhone(phone))}&callback=${cbName}`;
+        document.head.appendChild(script);
+      });
+    }
+
+    // Grading & Answer Helpers
+    function normalizeTextAnswer(val) {
+      return String(val ?? "").trim().toLowerCase().replace(/\s+/g, " ").replace(/,/g, ".");
+    }
+
+    function isQuestionAnswered(q) {
+      const a = state.answers[q.id];
+      if (q.type === "mcq") return typeof a === "number";
+      if (q.type === "multi") return Array.isArray(a) && a.length > 0;
+      if (q.type === "fill" || q.type === "essay") return typeof a === "string" && a.trim().length > 0;
+      if (q.type === "tf") return a && typeof a === "object" && q.statements.some((_, idx) => typeof a[idx] === "boolean");
+      return false;
+    }
+
+    function gradeQuestion(q) {
+      const maxPts = Number(q.points || 1);
+      const a = state.answers[q.id];
+
+      if (q.type === "mcq") {
+        const ok = typeof a === "number" && a === q.answer;
+        return { earned: ok ? maxPts : 0, max: maxPts, status: ok ? "correct" : "wrong" };
+      }
+      if (q.type === "fill") {
+        const userNorm = normalizeTextAnswer(a);
+        const accepted = Array.isArray(q.answer) ? q.answer : [String(q.answer)];
+        let ok = false;
+        if (userNorm !== "") {
+          for (const rawTarget of accepted) {
+            const targetNorm = normalizeTextAnswer(rawTarget);
+            if (userNorm === targetNorm) { ok = true; break; }
+            const uNum = Number(userNorm);
+            const tNum = Number(targetNorm);
+            if (Number.isFinite(uNum) && Number.isFinite(tNum) && !isNaN(uNum) && !isNaN(tNum)) {
+              const tol = typeof q.numericTolerance === "number" ? q.numericTolerance : 0;
+              if (Math.abs(uNum - tNum) <= tol + 1e-12) { ok = true; break; }
+            }
+          }
+        }
+        return { earned: ok ? maxPts : 0, max: maxPts, status: ok ? "correct" : "wrong" };
+      }
+      if (q.type === "tf") {
+        const total = q.statements.length || 1;
+        let hit = 0;
+        q.statements.forEach((st, idx) => {
+          if (a && typeof a[idx] === "boolean" && a[idx] === Boolean(st.answer)) hit++;
+        });
+        const earned = Number(((hit / total) * maxPts).toFixed(2));
+        const status = hit === total ? "correct" : hit === 0 ? "wrong" : "partial";
+        return { earned, max: maxPts, status, hit, total };
+      }
+      if (q.type === "essay") {
+        const manual = state.essayScores && typeof state.essayScores[q.id] === "number" ? state.essayScores[q.id] : null;
+        if (manual !== null && Number.isFinite(manual)) {
+          const clamped = Math.max(0, Math.min(maxPts, manual));
+          const st = clamped >= maxPts ? "correct" : clamped === 0 ? "wrong" : "partial";
+          return { earned: Number(clamped.toFixed(2)), max: maxPts, status: st, pending: false };
+        }
+        return { earned: 0, max: maxPts, status: "partial", pending: true };
+      }
+      return { earned: 0, max: maxPts, status: "wrong" };
+    }
+
+    function computeScoreBreakdown() {
+      let diemTN = 0;
+      let diemTL = 0;
+      let totalMax = 0;
+      let perfectCount = 0;
+      exam.questions.forEach((q) => {
+        const g = gradeQuestion(q);
+        totalMax += g.max;
+        if (q.type === "essay") diemTL += g.earned;
+        else diemTN += g.earned;
+        if (g.status === "correct") perfectCount++;
+      });
+      return {
+        diemTN: Number(diemTN.toFixed(2)),
+        diemTL: Number(diemTL.toFixed(2)),
+        diemTong: Number((diemTN + diemTL).toFixed(2)),
+        totalMax: Number(totalMax.toFixed(2)),
+        perfectCount
+      };
+    }
+
+    function formatStudentAnswerText(q) {
+      const a = state.answers[q.id];
+      if (q.type === "mcq") {
+        if (typeof a !== "number") return "(Bỏ trống)";
+        return `${String.fromCharCode(65 + a)}`;
+      }
+      if (q.type === "tf") {
+        const map = a && typeof a === "object" ? a : {};
+        return q.statements.map((_, idx) => {
+          const lbl = String.fromCharCode(97 + idx);
+          const v = map[idx];
+          return `${lbl}) ${v === true ? "Đúng" : v === false ? "Sai" : "Trống"}`;
+        }).join(" | ");
+      }
+      if (q.type === "fill" || q.type === "essay") {
+        return typeof a === "string" && a.trim() ? a.trim() : "(Bỏ trống)";
+      }
+      return "";
+    }
+
+    function buildDriveSubmissionPayload(isAdminUpdate) {
+      const sb = computeScoreBreakdown();
+      const usedSec = Math.max(0, (exam.durationMinutes || 45) * 60 - state.leftSec);
+      const logs = Array.isArray(state.violationLog) ? state.violationLog : [];
+      const essaySummaries = exam.questions
+        .map((q, idx) => ({ q, idx }))
+        .filter(({ q }) => q.type === "essay")
+        .map(({ q, idx }) => {
+          const txt = typeof state.answers[q.id] === "string" ? state.answers[q.id].trim() : "";
+          return `Câu ${idx + 1}: ${txt ? txt.slice(0, 300) : "(Trống)"}`;
+        }).join("\n---\n");
+
+      const chiTiet = exam.questions.map((q) => {
+        const g = gradeQuestion(q);
+        const secMeta = getSectionMeta(q.section);
+        return {
+          id: q.id,
+          phan: secMeta.short || secMeta.name,
+          loai: getTypeBadgeLabel(q.type),
+          traLoi: formatStudentAnswerText(q),
+          diem: g.pending ? "Chờ GV chấm" : g.earned,
+          diemToiDa: g.max
+        };
+      });
+
+      return {
+        action: isAdminUpdate ? "adminUpdate" : "submit",
+        examId: APP_CONFIG.examId,
+        tenDe: exam.title,
+        thoiDiemNop: state.submittedAt || new Date().toLocaleString("vi-VN"),
+        hoTen: state.candidateName,
+        lop: state.candidateClass || "",
+        sdt: normalizePhone(state.candidatePhone),
+        diemTN: sb.diemTN,
+        diemTL: sb.diemTL,
+        diemTong: sb.diemTong,
+        diemToiDa: sb.totalMax,
+        soCauDung: `${sb.perfectCount}/${exam.questions.length}`,
+        thoiGianLam: formatTime(usedSec),
+        viPham: state.violations || 0,
+        trangThai: state.kickedOut ? `Bị khóa (rời tab lúc ${state.kickTime})` : "Đã nộp bài",
+        nhatKyViPham: logs.map((l) => `[${l.time}] ${l.reason}`).join("; "),
+        tomTatTuLuan: essaySummaries,
+        chiTiet
+      };
+    }
+
+    async function sendSubmissionToGoogleDrive(isAdminUpdate) {
+      const url = getDriveWebhookUrl();
+      if (!url) {
+        updateDriveSyncUi("unconfigured");
+        return false;
+      }
+      updateDriveSyncUi("uploading");
+      const payload = buildDriveSubmissionPayload(isAdminUpdate);
+
+      try {
+        // Use text/plain to avoid CORS preflight with Google Apps Script Web App
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        let data = null;
+        try { data = await resp.json(); } catch (e) {}
+
+        if (data && data.ok) {
+          state.driveUploaded = true;
+          if (data.fileUrl) state.driveFileUrl = data.fileUrl;
+          saveState();
+          updateDriveSyncUi("success", data.fileUrl || "");
+          return true;
+        }
+        if (data && data.duplicate) {
+          state.driveUploaded = true;
+          saveState();
+          updateDriveSyncUi("duplicate");
+          return true;
+        }
+        // Fallback if response opaque or unexpected
+        if (resp.ok || resp.type === "opaque") {
+          state.driveUploaded = true;
+          saveState();
+          updateDriveSyncUi("success", "");
+          return true;
+        }
+        throw new Error((data && data.error) || `HTTP ${resp.status}`);
+      } catch (err) {
+        // Secondary no-cors attempt in case browser blocked CORS redirect read
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          state.driveUploaded = true;
+          saveState();
+          updateDriveSyncUi("success", "");
+          return true;
+        } catch (err2) {
+          updateDriveSyncUi("error");
+          return false;
+        }
+      }
+    }
+
+    function updateDriveSyncUi(status, fileUrl) {
+      if (!els.driveSyncBox || !els.driveSyncText) return;
+      els.driveSyncBox.className = "p-3 rounded-xl border text-xs sm:text-sm font-medium flex flex-wrap items-center justify-between gap-2";
+      els.retryDriveUploadBtn.classList.add("hidden");
+      els.driveFileLink.classList.add("hidden");
+
+      if (status === "uploading") {
+        els.driveSyncBox.classList.add("bg-blue-50", "border-blue-200", "text-blue-800");
+        els.driveSyncText.textContent = "⏳ Đang tự động gửi bài làm lên Google Drive của giáo viên...";
+      } else if (status === "success") {
+        els.driveSyncBox.classList.add("bg-emerald-50", "border-emerald-200", "text-emerald-800");
+        els.driveSyncText.textContent = "✅ Đã lưu bài làm thành công lên Google Drive của giáo viên!";
+        if (fileUrl && state.isAdminSession) {
+          els.driveFileLink.href = fileUrl;
+          els.driveFileLink.classList.remove("hidden");
+        }
+      } else if (status === "duplicate") {
+        els.driveSyncBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-800");
+        els.driveSyncText.textContent = "ℹ️ Số điện thoại này đã có bài nộp trên Google Drive của giáo viên.";
+      } else if (status === "unconfigured") {
+        els.driveSyncBox.classList.add("bg-amber-50", "border-amber-200", "text-amber-900");
+        els.driveSyncText.textContent = "⚠️ Bài làm đã lưu trên thiết bị. Giáo viên chưa gắn link Google Apps Script (driveWebhookUrl) để tự động đẩy về Google Drive.";
+      } else {
+        els.driveSyncBox.classList.add("bg-rose-50", "border-rose-200", "text-rose-800");
+        els.driveSyncText.textContent = "❌ Không gửi được lên Google Drive (kiểm tra mạng Wi-Fi / 4G rồi bấm gửi lại).";
+        els.retryDriveUploadBtn.classList.remove("hidden");
+      }
+    }
+
+    function getTypeBadgeLabel(type) {
+      switch (type) {
+        case "mcq": return "Trắc nghiệm";
+        case "tf": return "Đúng / Sai";
+        case "fill": return "Trả lời ngắn";
+        case "essay": return "Tự luận";
+        default: return "Câu hỏi";
+      }
+    }
+
+    function getSectionMeta(secId) {
+      return exam.sections.find((s) => s.id === secId) || { id: secId, name: secId, short: secId };
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function formatPassageHtml(rawText) {
+      return String(rawText || "").split(/\r?\n/).filter((l) => l.trim()).map((l) => `<p class="mb-2 last:mb-0">${l}</p>`).join("");
+    }
+
+    function updateTimerDisplay() {
+      els.timerText.textContent = formatTime(state.leftSec);
+      els.timerBox.classList.remove(
+        "bg-slate-100", "text-slate-800", "border-slate-200",
+        "bg-amber-50", "text-amber-700", "border-amber-300",
+        "bg-rose-50", "text-rose-700", "border-rose-300"
+      );
+      if (state.submitted) {
+        els.timerBox.classList.add("bg-slate-100", "text-slate-500", "border-slate-200");
+      } else if (state.leftSec <= 300) {
+        els.timerBox.classList.add("bg-rose-50", "text-rose-700", "border-rose-300");
+      } else if (state.leftSec <= 900) {
+        els.timerBox.classList.add("bg-amber-50", "text-amber-700", "border-amber-300");
+      } else {
+        els.timerBox.classList.add("bg-slate-100", "text-slate-800", "border-slate-200");
+      }
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      if (state.submitted || !state.examStarted) {
+        updateTimerDisplay();
+        return;
+      }
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (state.submitted) { clearInterval(timerInterval); return; }
+        state.leftSec = Math.max(0, state.leftSec - 1);
+        if (state.leftSec === 900 && !state.warned15m) {
+          state.warned15m = true;
+          playBeep(660, 220);
+          showToast("Còn 15 phút làm bài!");
+        }
+        if (state.leftSec === 300 && !state.warned5m) {
+          state.warned5m = true;
+          playBeep(880, 320);
+          showToast("Còn 5 phút cuối — hãy kiểm tra lại bài!");
+        }
+        updateTimerDisplay();
+        if (state.leftSec % 5 === 0) saveState();
+        if (state.leftSec === 0) {
+          clearInterval(timerInterval);
+          showToast("Hết giờ! Hệ thống tự động nộp bài.");
+          finalizeSubmit();
+        }
+      }, 1000);
+    }
+
+    function canViewResults() {
+      return Boolean(state.submitted && state.isAdminSession);
+    }
+
+    function renderHeaderMeta() {
+      const answeredCount = exam.questions.filter(isQuestionAnswered).length;
+      els.progressSummary.textContent = `${answeredCount}/${exam.questions.length} đã làm`;
+      els.submitBtn.disabled = state.submitted;
+      els.submitBtn.textContent = state.submitted ? "Đã nộp" : "Nộp bài";
+
+      if (state.examStarted || state.submitted) {
+        const clsStr = state.candidateClass ? ` • ${state.candidateClass}` : "";
+        els.candidateBadge.textContent = `${state.candidateName}${clsStr} • ${state.candidatePhone}`;
+      } else {
+        els.candidateBadge.textContent = `${exam.questions.length} câu • ${exam.durationMinutes} phút`;
+      }
+
+      if (state.isAdminSession) {
+        els.proctorText.textContent = "👑 Chế độ Giáo viên";
+        els.proctorStatusPill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-emerald-50 text-emerald-800 border-emerald-300 whitespace-nowrap";
+      } else {
+        els.proctorText.textContent = "🔒 Giám sát: BẬT";
+        els.proctorStatusPill.className = "hidden md:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold border bg-teal-50 text-[#0f766e] border-teal-200 whitespace-nowrap";
+      }
+
+      if (state.violations > 0) {
+        els.violationCounterBadge.classList.remove("hidden");
+        els.violationCounterBadge.textContent = `${state.violations} vi phạm`;
+      } else {
+        els.violationCounterBadge.classList.add("hidden");
+      }
+
+      const tabs = [{ id: "all", short: "Tất cả" }, ...exam.sections];
+      els.sectionTabs.innerHTML = tabs.map((sec) => {
+        const isActive = state.activeSection === sec.id;
+        const secQs = sec.id === "all" ? exam.questions : exam.questions.filter((q) => q.section === sec.id);
+        const secDone = secQs.filter(isQuestionAnswered).length;
+        const cls = isActive
+          ? "bg-[#0f766e] text-white border-[#0f766e]"
+          : "bg-white text-slate-700 border-slate-300 hover:bg-teal-50 hover:border-teal-200";
+        return `
+          <button type="button" data-sec="${esc(sec.id)}" class="section-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition-colors whitespace-nowrap ${cls}">
+            ${esc(sec.short || sec.name)} <span class="opacity-75 text-[11px] ml-0.5">${secDone}/${secQs.length}</span>
+          </button>
+        `;
+      }).join("");
+
+      const activeView = "bg-slate-900 text-white border-slate-900";
+      const inactiveView = "bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+      els.viewSingleBtn.className = `px-2.5 py-1 rounded-md font-medium border transition-colors ${state.viewMode === "single" ? activeView : inactiveView}`;
+      els.viewListBtn.className = `px-2.5 py-1 rounded-md font-medium border transition-colors ${state.viewMode === "list" ? activeView : inactiveView}`;
+
+      const showStart = !state.examStarted && !state.submitted;
+      els.startOverlay.classList.toggle("hidden", !showStart);
+      els.startExamQCount.textContent = String(exam.questions.length);
+      els.startExamDuration.textContent = `${exam.durationMinutes} phút`;
+      els.startExamTitleBox.textContent = exam.title;
+    }
+
+    function renderPalette() {
+      const flagTotal = exam.questions.filter((q) => state.flags[q.id]).length;
+      els.paletteFlagCount.textContent = `${flagTotal} đánh dấu`;
+
+      els.paletteFilterGroup.querySelectorAll(".filter-pill").forEach((btn) => {
+        const active = btn.dataset.filter === state.paletteFilter;
+        btn.className = `filter-pill px-2.5 py-1 rounded text-xs font-medium border transition-colors ${
+          active ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+        }`;
+      });
+
+      const html = exam.sections.map((sec) => {
+        const items = exam.questions
+          .map((q, idx) => ({ q, idx }))
+          .filter(({ q }) => q.section === sec.id)
+          .filter(({ q }) => {
+            if (state.paletteFilter === "unanswered") return !isQuestionAnswered(q);
+            if (state.paletteFilter === "flagged") return Boolean(state.flags[q.id]);
+            return true;
+          });
+        if (items.length === 0) return "";
+        const btns = items.map(({ q, idx }) => {
+          const isCurrent = state.viewMode === "single" && idx === state.currentIndex;
+          const flagged = Boolean(state.flags[q.id]);
+          const answered = isQuestionAnswered(q);
+          let styleCls = "bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+          if (canViewResults()) {
+            const g = gradeQuestion(q);
+            if (g.status === "correct") styleCls = "bg-emerald-600 text-white border-emerald-600";
+            else if (g.status === "partial") styleCls = "bg-amber-500 text-white border-amber-500";
+            else styleCls = "bg-rose-600 text-white border-rose-600";
+          } else if (flagged) {
+            styleCls = "bg-amber-400 text-slate-900 border-amber-500 font-bold";
+          } else if (answered) {
+            styleCls = "bg-[#0f766e] text-white border-[#0f766e]";
+          }
+          if (isCurrent) styleCls += " ring-2 ring-[#0f766e] ring-offset-1";
+          return `
+            <button type="button" data-goto="${idx}" class="palette-btn h-10 rounded-lg border text-xs font-semibold flex items-center justify-center relative ${styleCls}" title="Câu ${idx + 1}">
+              ${idx + 1}
+              ${flagged && !state.submitted ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white"></span>' : ""}
+            </button>
+          `;
+        }).join("");
+        return `
+          <div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">${esc(sec.name)}</div>
+            <div class="grid grid-cols-5 gap-1.5">${btns}</div>
+          </div>
+        `;
+      }).join("");
+
+      els.paletteGroups.innerHTML = html || `<p class="text-xs text-slate-500 italic py-2">Không có câu hỏi khớp bộ lọc.</p>`;
+    }
+
+    function buildQuestionCardHtml(q, globalIndex) {
+      const secMeta = getSectionMeta(q.section);
+      const flagged = Boolean(state.flags[q.id]);
+      const disabledAttr = state.submitted ? "disabled" : "";
+      const a = state.answers[q.id];
+      const graded = canViewResults() ? gradeQuestion(q) : null;
+
+      let borderClass = "border-slate-200 bg-white";
+      if (canViewResults()) {
+        if (graded.status === "correct") borderClass = "border-emerald-300 bg-emerald-50/30";
+        else if (graded.status === "partial") borderClass = "border-amber-300 bg-amber-50/30";
+        else borderClass = "border-rose-300 bg-rose-50/30";
+      }
+
+      const statusBadge = canViewResults()
+        ? graded.status === "correct"
+          ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Đúng (${graded.earned}/${graded.max})</span>`
+          : graded.pending
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-800">Chờ GV chấm (tối đa ${graded.max}đ)</span>`
+            : graded.status === "partial"
+            ? `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Đúng một phần (${graded.earned}/${graded.max})</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Sai (${graded.earned}/${graded.max})</span>`
+        : "";
+
+      const passageHtml = q.passage
+        ? `
+          <div class="passage-box mb-4 p-3.5 sm:p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm leading-relaxed text-slate-700">
+            ${q.passageTitle ? `<div class="font-bold text-[#0f766e] mb-1.5">${esc(q.passageTitle)}</div>` : ""}
+            <div>${formatPassageHtml(q.passage)}</div>
+          </div>
+        `
+        : "";
+
+      const diagramHtml = q.diagramSvg
+        ? `
+          <figure class="my-3.5 flex flex-col items-center">
+            ${q.diagramSvg}
+            <figcaption class="text-[11px] text-slate-500 mt-1 italic">Hình minh hoạ — Câu ${globalIndex + 1}</figcaption>
+          </figure>
+        `
+        : "";
+
+      let bodyHtml = "";
+
+      if (q.type === "mcq") {
+        bodyHtml = `<div class="space-y-2.5 mt-4">` + q.options.map((op, opIdx) => {
+          const checked = a === opIdx;
+          const letter = String.fromCharCode(65 + opIdx);
+          let optCls = checked
+            ? "border-[#0f766e] bg-teal-50/70 ring-1 ring-[#0f766e]"
+            : "border-slate-200 bg-white hover:bg-slate-50";
+          if (canViewResults()) {
+            if (opIdx === q.answer) optCls = "border-emerald-500 bg-emerald-50";
+            else if (checked && opIdx !== q.answer) optCls = "border-rose-500 bg-rose-50";
+            else optCls = "border-slate-200 bg-white opacity-75";
+          }
+          return `
+            <label class="option-card flex items-start gap-3 p-3 rounded-lg border cursor-pointer ${state.submitted ? "cursor-default" : ""} ${optCls}">
+              <input type="radio" class="mt-1 w-4 h-4 accent-[#0f766e] shrink-0" name="q_${esc(q.id)}" data-type="mcq" data-qid="${esc(q.id)}" value="${opIdx}" ${checked ? "checked" : ""} ${disabledAttr} />
+              <div class="text-sm sm:text-base text-slate-800 leading-snug"><strong class="mr-1.5">${letter}.</strong>${op}</div>
+            </label>
+          `;
+        }).join("") + `</div>`;
+      }
+
+      if (q.type === "tf") {
+        const userMap = a && typeof a === "object" ? a : {};
+        bodyHtml = `
+          <div class="mt-4 overflow-x-auto border border-slate-200 rounded-lg">
+            <table class="w-full text-sm border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                  <th class="text-left font-semibold p-3">Mệnh đề</th>
+                  <th class="text-center font-semibold p-3 w-16 sm:w-20">Đúng</th>
+                  <th class="text-center font-semibold p-3 w-16 sm:w-20">Sai</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${q.statements.map((st, sIdx) => {
+                  const val = userMap[sIdx];
+                  const label = String.fromCharCode(97 + sIdx);
+                  let rowCls = "bg-white";
+                  if (canViewResults()) rowCls = val === Boolean(st.answer) ? "bg-emerald-50/70" : "bg-rose-50/70";
+                  return `
+                    <tr class="${rowCls}">
+                      <td class="p-3 text-slate-800 leading-snug">
+                        <strong class="mr-1">${label})</strong>${st.text}
+                        ${canViewResults() ? `<div class="text-xs mt-1 font-medium ${val === Boolean(st.answer) ? "text-emerald-700" : "text-rose-700"}">Đáp án đúng: ${st.answer ? "Đúng" : "Sai"}</div>` : ""}
+                      </td>
+                      <td class="p-3 text-center">
+                        <input type="radio" class="w-5 h-5 accent-[#0f766e]" name="tf_${esc(q.id)}_${sIdx}" data-type="tf" data-qid="${esc(q.id)}" data-sidx="${sIdx}" value="true" ${val === true ? "checked" : ""} ${disabledAttr} aria-label="Đúng mệnh đề ${label}" />
+                      </td>
+                      <td class="p-3 text-center">
+                        <input type="radio" class="w-5 h-5 accent-[#0f766e]" name="tf_${esc(q.id)}_${sIdx}" data-type="tf" data-qid="${esc(q.id)}" data-sidx="${sIdx}" value="false" ${val === false ? "checked" : ""} ${disabledAttr} aria-label="Sai mệnh đề ${label}" />
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (q.type === "fill") {
+        const val = typeof a === "string" ? a : "";
+        const accepted = Array.isArray(q.answer) ? q.answer : [String(q.answer)];
+        bodyHtml = `
+          <div class="mt-4">
+            <label class="block text-xs font-medium text-slate-500 mb-1.5" for="fill_${esc(q.id)}">Đáp án của bạn:</label>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+              <input id="fill_${esc(q.id)}" type="text" inputmode="decimal" autocomplete="off" data-type="fill" data-qid="${esc(q.id)}" value="${esc(val)}" placeholder="${esc(q.placeholder || "Nhập đáp số...")}" class="w-full sm:w-72 px-3.5 py-2.5 rounded-lg border border-slate-300 text-base focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-white disabled:bg-slate-100" ${disabledAttr} ${state.submitted ? "readonly" : ""} />
+              ${canViewResults() ? `<span class="text-sm font-semibold text-emerald-700">Đáp án chuẩn: ${esc(accepted.join(" hoặc "))}</span>` : ""}
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5">Chấp nhận dấu phẩy (,) hoặc dấu chấm (.) cho số thập phân.</p>
+          </div>
+        `;
+      }
+
+      if (q.type === "essay") {
+        const val = typeof a === "string" ? a : "";
+        const trimmed = val.trim();
+        const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+        const manualVal = state.essayScores && typeof state.essayScores[q.id] === "number" ? state.essayScores[q.id] : "";
+        const toolbarHtml = !state.submitted
+          ? `
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 mb-2 p-2 rounded-lg bg-slate-50 border border-slate-200">
+              <div class="flex flex-wrap items-center gap-1">
+                ${ESSAY_SYMBOLS.map((sym) => `<button type="button" data-insert-sym="${esc(sym)}" data-target-essay="essay_${esc(q.id)}" class="px-2 py-1 rounded bg-white border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-teal-50 hover:border-teal-400 active:scale-95">${esc(sym)}</button>`).join("")}
+              </div>
+              <button type="button" data-insert-tpl="essay_${esc(q.id)}" class="px-2.5 py-1 rounded-md bg-white border border-teal-300 text-teal-800 text-xs font-semibold hover:bg-teal-50 shrink-0">+ Khung bài giải</button>
+            </div>
+          `
+          : "";
+        const teacherBox = canViewResults()
+          ? `
+            <div class="no-print mt-3 p-3 rounded-lg bg-sky-50 border border-sky-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="font-semibold text-sky-900">Giáo viên chấm điểm câu này (0 – ${q.points || 1} điểm):</div>
+              <div class="flex items-center gap-2">
+                <input type="number" step="0.25" min="0" max="${q.points || 1}" data-essay-score="${esc(q.id)}" value="${esc(manualVal)}" placeholder="0.00" class="w-24 px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white font-mono text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600" />
+                <span class="text-sky-800 font-medium">/ ${q.points || 1} đ</span>
+              </div>
+            </div>
+          `
+          : "";
+        bodyHtml = `
+          <div class="mt-4">
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5" for="essay_${esc(q.id)}">Bài làm tự luận:</label>
+            ${toolbarHtml}
+            <textarea id="essay_${esc(q.id)}" rows="7" data-type="essay" data-qid="${esc(q.id)}" placeholder="${esc(q.placeholder || "Trình bày tóm tắt, công thức áp dụng và đáp số...")}" class="w-full p-3.5 rounded-lg border border-slate-300 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#0f766e] bg-white disabled:bg-slate-100 resize-y" ${disabledAttr} ${state.submitted ? "readonly" : ""}>${esc(val)}</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs text-slate-500">
+              <span id="essay_count_${esc(q.id)}">${wordCount} từ • ${val.length} ký tự</span>
+              <span class="text-emerald-600 font-medium">✓ Tự động lưu tạm</span>
+            </div>
+            ${teacherBox}
+          </div>
+        `;
+      }
+
+      const explainHtml = canViewResults()
+        ? `
+          <div class="mt-4 p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+            <strong class="text-slate-900">Lời giải / Hướng dẫn chấm:</strong> ${q.explain || ""}
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="question-card rounded-xl border shadow-sm p-4 sm:p-6 ${borderClass}" data-card-qid="${esc(q.id)}">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Câu ${globalIndex + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-medium">${esc(secMeta.short || secMeta.name)}</span>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-50 text-[#0f766e] text-xs font-medium">${esc(getTypeBadgeLabel(q.type))}</span>
+              ${statusBadge}
+            </div>
+            ${!state.submitted ? `
+              <button type="button" data-flag-qid="${esc(q.id)}" class="flag-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border transition-colors ${
+                flagged ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-50"
+              }">${flagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}</button>
+            ` : ""}
+          </div>
+          <div class="pt-4">
+            ${passageHtml}
+            <div class="text-base sm:text-[17px] font-medium text-slate-900 leading-relaxed">${q.prompt}</div>
+            ${diagramHtml}
+            ${bodyHtml}
+            ${explainHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function getVisibleQuestionEntries() {
+      let entries = exam.questions.map((q, idx) => ({ q, idx }));
+      if (state.activeSection !== "all") entries = entries.filter(({ q }) => q.section === state.activeSection);
+      if (canViewResults() && state.reviewOnlyWrong) entries = entries.filter(({ q }) => gradeQuestion(q).status !== "correct");
+      return entries;
+    }
+
+    function renderQuestions() {
+      if (state.viewMode === "single") {
+        const q = exam.questions[state.currentIndex];
+        els.questionsContainer.innerHTML = q ? buildQuestionCardHtml(q, state.currentIndex) : "";
+        els.singleNavBar.classList.remove("hidden");
+        els.prevBtn.disabled = state.currentIndex <= 0;
+        els.nextBtn.disabled = state.currentIndex >= exam.questions.length - 1;
+        els.mPrevBtn.disabled = state.currentIndex <= 0;
+        els.mNextBtn.disabled = state.currentIndex >= exam.questions.length - 1;
+        els.mPaletteBtn.textContent = `Câu ${state.currentIndex + 1}/${exam.questions.length}`;
+
+        const isFlagged = q && Boolean(state.flags[q.id]);
+        els.flagCurrentBtn.textContent = isFlagged ? "★ Bỏ đánh dấu" : "☆ Đánh dấu xem lại";
+        els.mFlagBtn.textContent = isFlagged ? "★ Đã đánh" : "☆ Đánh dấu";
+        els.mFlagBtn.className = isFlagged
+          ? "py-2.5 px-1 rounded-lg border border-amber-400 bg-amber-100 text-amber-800 text-xs font-bold active:scale-95"
+          : "py-2.5 px-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-semibold active:scale-95";
+        els.flagCurrentBtn.className = `inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg text-sm font-medium border transition-colors ${
+          isFlagged ? "bg-amber-100 text-amber-800 border-amber-300" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+        }`;
+      } else {
+        els.singleNavBar.classList.add("hidden");
+        const entries = getVisibleQuestionEntries();
+        els.questionsContainer.innerHTML = entries.length === 0
+          ? `<div class="bg-white border border-slate-200 rounded-xl p-8 text-center text-slate-600">Không có câu hỏi nào khớp bộ lọc.</div>`
+          : entries.map(({ q, idx }) => buildQuestionCardHtml(q, idx)).join("");
+      }
+      typesetMath(els.questionsContainer);
+    }
+
+    function renderResults() {
+      if (!state.submitted) {
+        els.resultBanner.classList.add("hidden");
+        return;
+      }
+      els.resultBanner.classList.remove("hidden");
+
+      // Sync box display
+      if (state.driveUploaded) {
+        updateDriveSyncUi("success", state.driveFileUrl || "");
+      } else if (!getDriveWebhookUrl()) {
+        updateDriveSyncUi("unconfigured");
+      }
+
+      if (!canViewResults()) {
+        els.resultHeadline.textContent = state.kickedOut
+          ? "⛔ Bài thi đã tự động khóa do vi phạm quy chế"
+          : "✅ Đã nộp bài thành công";
+        els.resultSubline.textContent = `Thí sinh: ${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} — SĐT: ${state.candidatePhone}. Bài làm đã bị khóa chỉnh sửa; điểm số và lời giải chi tiết chỉ dành cho giáo viên.`;
+        els.adminUnlockResultsBtn.classList.remove("hidden");
+        els.reviewModeAllBtn.classList.add("hidden");
+        els.reviewModeWrongBtn.classList.add("hidden");
+        els.sectionBreakdown.classList.add("hidden");
+        els.typeBreakdown.classList.add("hidden");
+        els.adminExportBar.classList.add("hidden");
+        if (state.violations > 0 || state.kickedOut) {
+          els.violationReportBox.classList.remove("hidden");
+          els.violationReportBox.innerHTML = `<div class="font-bold">Ghi nhận vi phạm: ${state.violations} lần${state.kickedOut ? " (bị khóa tự động)" : ""}.</div>`;
+        } else {
+          els.violationReportBox.classList.add("hidden");
+        }
+        return;
+      }
+
+      // Admin View
+      els.adminUnlockResultsBtn.classList.add("hidden");
+      els.reviewModeAllBtn.classList.remove("hidden");
+      els.reviewModeWrongBtn.classList.remove("hidden");
+      els.sectionBreakdown.classList.remove("hidden");
+      els.typeBreakdown.classList.remove("hidden");
+      els.adminExportBar.classList.remove("hidden");
+
+      const sb = computeScoreBreakdown();
+      const pct = sb.totalMax > 0 ? Math.round((sb.diemTong / sb.totalMax) * 100) : 0;
+      const usedSec = Math.max(0, (exam.durationMinutes || 45) * 60 - state.leftSec);
+      els.resultHeadline.textContent = `Kết quả: ${sb.diemTong}/${sb.totalMax} điểm (${pct}%) — TN: ${sb.diemTN}đ • TL: ${sb.diemTL}đ`;
+      els.resultSubline.textContent = `${state.candidateName}${state.candidateClass ? " (" + state.candidateClass + ")" : ""} • SĐT: ${state.candidatePhone} • Đúng tuyệt đối ${sb.perfectCount}/${exam.questions.length} câu • Thời gian: ${formatTime(usedSec)}`;
+
+      const bySec = {};
+      exam.sections.forEach((sec) => { bySec[sec.id] = { name: sec.name, earned: 0, max: 0 }; });
+      exam.questions.forEach((q) => {
+        const g = gradeQuestion(q);
+        if (!bySec[q.section]) bySec[q.section] = { name: q.section, earned: 0, max: 0 };
+        bySec[q.section].earned += g.earned;
+        bySec[q.section].max += g.max;
+      });
+      els.sectionBreakdown.innerHTML = Object.values(bySec).map((s) => {
+        const spct = s.max > 0 ? Math.round((s.earned / s.max) * 100) : 0;
+        return `
+          <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">${esc(s.name)}</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <span class="text-lg font-bold text-slate-900">${Number(s.earned.toFixed(2))}/${s.max}</span>
+              <span class="text-xs font-semibold text-slate-600">${spct}%</span>
+            </div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-[#0f766e] rounded-full" style="width:${spct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const byType = {};
+      exam.questions.forEach((q) => {
+        const g = gradeQuestion(q);
+        if (!byType[q.type]) byType[q.type] = { earned: 0, max: 0 };
+        byType[q.type].earned += g.earned;
+        byType[q.type].max += g.max;
+      });
+      els.typeBreakdown.innerHTML = Object.entries(byType).map(([t, v]) => {
+        const tp = v.max > 0 ? Math.round((v.earned / v.max) * 100) : 0;
+        return `<div class="p-2 rounded-lg bg-white border border-slate-200 text-center">
+          <div class="text-[11px] font-medium text-slate-500 truncate">${esc(getTypeBadgeLabel(t))}</div>
+          <div class="text-sm font-bold text-slate-900 mt-0.5">${Number(v.earned.toFixed(2))}/${v.max} <span class="text-[11px] font-normal text-slate-500">(${tp}%)</span></div>
+        </div>`;
+      }).join("");
+
+      const logs = Array.isArray(state.violationLog) ? state.violationLog : [];
+      if (logs.length > 0 || state.kickedOut) {
+        els.violationReportBox.classList.remove("hidden");
+        els.violationReportBox.innerHTML = `<div class="font-bold">Nhật ký giám sát (${state.violations} lần vi phạm):</div>` +
+          logs.map((item, i) => `<div>${i + 1}. [${esc(item.time)}] ${esc(item.reason)}</div>`).join("");
+      } else {
+        els.violationReportBox.classList.add("hidden");
+      }
+
+      els.reviewModeAllBtn.className = `px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border ${!state.reviewOnlyWrong ? "bg-slate-900 text-white border-slate-900" : "border-slate-300 bg-white hover:bg-slate-50"}`;
+      els.reviewModeWrongBtn.className = `px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border ${state.reviewOnlyWrong ? "bg-rose-600 text-white border-rose-600" : "border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100"}`;
+    }
+
+    function renderAll() {
+      renderHeaderMeta();
+      renderPalette();
+      renderQuestions();
+      renderResults();
+      updateTimerDisplay();
+    }
+
+    function toggleFlag(qid) {
+      if (state.submitted) return;
+      if (state.flags[qid]) delete state.flags[qid];
+      else state.flags[qid] = true;
+      saveState();
+      renderHeaderMeta();
+      renderPalette();
+      renderQuestions();
+    }
+
+    function openSubmitModal() {
+      if (state.submitted || !state.examStarted) return;
+      const answered = exam.questions.filter(isQuestionAnswered).length;
+      const unanswered = exam.questions.length - answered;
+      const flagged = exam.questions.filter((q) => state.flags[q.id]).length;
+      els.submitStats.innerHTML = `
+        <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200"><div class="text-xl font-bold text-emerald-700">${answered}</div><div class="text-xs text-emerald-800">Đã làm</div></div>
+        <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200"><div class="text-xl font-bold text-rose-700">${unanswered}</div><div class="text-xs text-rose-800">Chưa làm</div></div>
+        <div class="p-2.5 rounded-lg bg-amber-50 border border-amber-200"><div class="text-xl font-bold text-amber-700">${flagged}</div><div class="text-xs text-amber-800">Đánh dấu</div></div>
+      `;
+      els.submitModal.classList.remove("hidden");
+    }
+
+    function finalizeSubmit() {
+      if (state.submitted) return;
+      state.submitted = true;
+      state.submittedAt = new Date().toLocaleString("vi-VN");
+      state.reviewOnlyWrong = false;
+      state.viewMode = "list";
+      state.activeSection = "all";
+      clearInterval(timerInterval);
+      els.submitModal.classList.add("hidden");
+
+      const sb = computeScoreBreakdown();
+      recordCompletedPhone(state.candidatePhone, {
+        name: state.candidateName,
+        className: state.candidateClass,
+        phone: normalizePhone(state.candidatePhone),
+        diemTN: sb.diemTN,
+        diemTong: sb.diemTong,
+        maxScore: sb.totalMax,
+        violations: state.violations || 0,
+        kickedOut: Boolean(state.kickedOut),
+        submittedAt: state.submittedAt
+      });
+
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Đã nộp bài! Đang gửi bài làm lên Google Drive của giáo viên...");
+      sendSubmissionToGoogleDrive(false);
+    }
+
+    // Login Flow (Strict Phone Validation + Local & Cloud 1-Attempt Lock)
+    els.startExamBtn.addEventListener("click", async () => {
+      const nameVal = (els.candidateNameInput.value || "").trim();
+      const classVal = (els.candidateClassInput.value || "").trim().toUpperCase();
+      const rawPhone = (els.candidatePhoneInput.value || "").trim();
+      const phone = normalizePhone(rawPhone);
+
+      const showErr = (msg) => {
+        els.startAttemptError.textContent = msg;
+        els.startAttemptError.classList.remove("hidden");
+      };
+
+      if (nameVal.length < 3 || !/\s/.test(nameVal)) {
+        showErr("Vui lòng nhập đầy đủ Họ và tên (ít nhất 2 từ, ví dụ: Nguyễn Văn An).");
+        els.candidateNameInput.focus();
+        return;
+      }
+      if (!isValidVietnamPhone(phone)) {
+        showErr("Số điện thoại không hợp lệ. Vui lòng nhập đúng 10 chữ số (bắt đầu bằng 03, 05, 07, 08 hoặc 09).");
+        els.candidatePhoneInput.focus();
+        return;
+      }
+
+      // 1. Check local device lock
+      const localAttempts = readAttempts();
+      if (localAttempts[phone]) {
+        const rec = localAttempts[phone];
+        showErr(`Số điện thoại ${phone} (${rec.name || "Thí sinh"}) đã hoàn thành bài thi lúc ${rec.submittedAt || "trước đó"}. Mỗi thí sinh chỉ được làm bài 1 lần duy nhất!`);
+        return;
+      }
+
+      // 2. Check Google Drive / Sheets cloud lock across all devices
+      els.startAttemptError.classList.add("hidden");
+      els.startExamBtn.disabled = true;
+      els.startExamBtn.textContent = "⏳ Đang kiểm tra số điện thoại...";
+      const cloudRes = await checkCloudPhoneAttempt(phone);
+      els.startExamBtn.disabled = false;
+      els.startExamBtn.textContent = "Bắt đầu làm bài →";
+
+      if (cloudRes.alreadySubmitted) {
+        recordCompletedPhone(phone, {
+          name: cloudRes.hoTen || nameVal,
+          phone,
+          submittedAt: cloudRes.submittedAt || "đã ghi nhận trên hệ thống",
+          kickedOut: false
+        });
+        showErr(`Số điện thoại ${phone}${cloudRes.hoTen ? " (" + cloudRes.hoTen + ")" : ""} đã nộp bài trên hệ thống lúc ${cloudRes.submittedAt || "trước đó"}. Mỗi thí sinh chỉ được làm bài 1 lần duy nhất!`);
+        return;
+      }
+
+      // Start exam
+      state.candidateName = nameVal;
+      state.candidateClass = classVal;
+      state.candidatePhone = phone;
+      state.examStarted = true;
+      state.kickedOut = false;
+      saveState();
+      renderAll();
+      startTimer();
+      showToast("Đã vào phòng thi — Chúc bạn làm bài tốt!");
+      try {
+        if (!window.matchMedia("(pointer: coarse)").matches && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    });
+
+    // Proctoring (Smart Mobile + PC Anti-Tab-Switch)
+    let lastViolationTs = 0;
+    const isTouchDevice = () => window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+    function isAnyModalOpen() {
+      return (
+        !els.submitModal.classList.contains("hidden") ||
+        !els.warningModal.classList.contains("hidden") ||
+        !els.kickedModal.classList.contains("hidden") ||
+        !els.pinModal.classList.contains("hidden") ||
+        !els.adminModal.classList.contains("hidden")
+      );
+    }
+
+    function forceExitDueToViolation(reason) {
+      if (state.submitted) return;
+      const nowStr = new Date().toLocaleTimeString("vi-VN");
+      state.kickedOut = true;
+      state.kickReason = reason;
+      state.kickTime = nowStr;
+      state.submitted = true;
+      state.submittedAt = new Date().toLocaleString("vi-VN");
+      state.viewMode = "list";
+      state.activeSection = "all";
+      clearInterval(timerInterval);
+
+      const sb = computeScoreBreakdown();
+      recordCompletedPhone(state.candidatePhone, {
+        name: state.candidateName,
+        className: state.candidateClass,
+        phone: normalizePhone(state.candidatePhone),
+        diemTN: sb.diemTN,
+        diemTong: sb.diemTong,
+        maxScore: sb.totalMax,
+        violations: state.violations || 1,
+        kickedOut: true,
+        submittedAt: state.submittedAt
+      });
+
+      saveState();
+      renderAll();
+      els.kickedReasonText.textContent = `Thí sinh ${state.candidateName} (SĐT: ${state.candidatePhone}) đã bị tự động khóa bài thi lúc ${nowStr} do: ${reason}.`;
+      els.warningModal.classList.add("hidden");
+      els.kickedModal.classList.remove("hidden");
+      sendSubmissionToGoogleDrive(false);
+
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    function handleProctorViolation(reason) {
+      if (!state.examStarted || state.submitted || state.isAdminSession) return;
+      if (isAnyModalOpen()) return;
+      const now = Date.now();
+      if (now - lastViolationTs < 600) return;
+      lastViolationTs = now;
+
+      state.violations = (state.violations || 0) + 1;
+      state.violationLog.push({ time: new Date().toLocaleTimeString("vi-VN"), reason });
+      playBeep(440, 260);
+      saveState();
+      renderHeaderMeta();
+
+      if (state.violations > APP_CONFIG.maxWarnings) {
+        forceExitDueToViolation(reason);
+      } else {
+        els.warningModalMsg.textContent = `Hệ thống phát hiện bạn rời màn hình thi (${reason}) — Lần ${state.violations}/${APP_CONFIG.maxWarnings}.`;
+        els.warningModal.classList.remove("hidden");
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) handleProctorViolation("Chuyển sang tab/ứng dụng khác hoặc ẩn trình duyệt");
+    });
+
+    window.addEventListener("blur", () => {
+      if (isTouchDevice()) return; // Avoid false triggers from mobile soft keyboards / pickers
+      setTimeout(() => {
+        if (!document.hasFocus()) handleProctorViolation("Rời khỏi cửa sổ phòng thi");
+      }, 200);
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!isTouchDevice() && !document.fullscreenElement && state.examStarted && !state.submitted && !state.isAdminSession) {
+        handleProctorViolation("Thoát chế độ toàn màn hình");
+      }
+    });
+
+    // Anti-Copy & Anti-Inspect Protection (keeps inputs/textareas working)
+    function isEditableTarget(el) {
+      if (!el) return false;
+      const tag = (el.tagName || "").toUpperCase();
+      return tag === "INPUT" || tag === "TEXTAREA" || Boolean(el.isContentEditable);
+    }
+
+    document.addEventListener("copy", (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+      showToast("Đã chặn sao chép nội dung đề thi.");
+    });
+    document.addEventListener("cut", (e) => {
+      if (isEditableTarget(e.target)) return;
+      e.preventDefault();
+    });
+    document.addEventListener("contextmenu", (e) => {
+      if (isEditableTarget(e.target)) return;
+      if (e.target.closest("#questionsContainer, #resultBanner, header, aside")) {
+        e.preventDefault();
+        showToast("Đã khóa chuột phải trong phòng thi.");
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (isEditableTarget(e.target)) return;
+      const key = (e.key || "").toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      if ((mod && (key === "c" || key === "x" || key === "a" || key === "s" || key === "u")) || key === "f12" || (mod && e.shiftKey && (key === "i" || key === "j"))) {
+        e.preventDefault();
+      }
+    });
+
+    // Navigation & Answer Events
+    els.sectionTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".section-tab");
+      if (!btn) return;
+      state.activeSection = btn.dataset.sec;
+      if (state.activeSection !== "all" && state.viewMode === "single") {
+        const firstIdx = exam.questions.findIndex((q) => q.section === state.activeSection);
+        if (firstIdx >= 0) state.currentIndex = firstIdx;
+      }
+      saveState(); renderHeaderMeta(); renderPalette(); renderQuestions();
+    });
+
+    els.viewSingleBtn.addEventListener("click", () => { state.viewMode = "single"; saveState(); renderHeaderMeta(); renderPalette(); renderQuestions(); });
+    els.viewListBtn.addEventListener("click", () => { state.viewMode = "list"; saveState(); renderHeaderMeta(); renderPalette(); renderQuestions(); });
+
+    els.prevBtn.addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        state.activeSection = exam.questions[state.currentIndex].section;
+        saveState(); renderHeaderMeta(); renderPalette(); renderQuestions();
+      }
+    });
+    els.nextBtn.addEventListener("click", () => {
+      if (state.currentIndex < exam.questions.length - 1) {
+        state.currentIndex += 1;
+        state.activeSection = exam.questions[state.currentIndex].section;
+        saveState(); renderHeaderMeta(); renderPalette(); renderQuestions();
+      }
+    });
+    els.flagCurrentBtn.addEventListener("click", () => {
+      const q = exam.questions[state.currentIndex];
+      if (q) toggleFlag(q.id);
+    });
+
+    els.paletteFilterGroup.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.paletteFilter = btn.dataset.filter;
+      renderPalette();
+    });
+
+    els.paletteGroups.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-goto]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.goto);
+      state.currentIndex = idx;
+      state.activeSection = exam.questions[idx].section;
+      state.viewMode = "single";
+      saveState(); renderHeaderMeta(); renderPalette(); renderQuestions();
+      closeMobilePalette();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    els.questionsContainer.addEventListener("change", (e) => {
+      if (state.submitted) return;
+      const t = e.target;
+      const type = t.dataset.type;
+      const qid = t.dataset.qid;
+      if (!type || !qid) return;
+
+      if (type === "mcq") {
+        state.answers[qid] = Number(t.value);
+      } else if (type === "tf") {
+        const sidx = Number(t.dataset.sidx);
+        const cur = state.answers[qid] && typeof state.answers[qid] === "object" ? state.answers[qid] : {};
+        cur[sidx] = t.value === "true";
+        state.answers[qid] = cur;
+      }
+      saveState(); renderHeaderMeta(); renderPalette();
+      if (type === "mcq") {
+        const card = t.closest(".question-card");
+        if (card) {
+          card.querySelectorAll(".option-card").forEach((lbl) => {
+            const inp = lbl.querySelector("input");
+            if (inp && inp.checked) {
+              lbl.classList.add("border-[#0f766e]", "bg-teal-50/70", "ring-1", "ring-[#0f766e]");
+              lbl.classList.remove("border-slate-200", "bg-white");
+            } else {
+              lbl.classList.remove("border-[#0f766e]", "bg-teal-50/70", "ring-1", "ring-[#0f766e]");
+              lbl.classList.add("border-slate-200", "bg-white");
+            }
+          });
+        }
+      }
+    });
+
+    els.questionsContainer.addEventListener("input", (e) => {
+      const t = e.target;
+      if (t.dataset.essayScore && state.isAdminSession) {
+        const qid = t.dataset.essayScore;
+        const raw = t.value.trim();
+        state.essayScores = state.essayScores || {};
+        if (raw === "") delete state.essayScores[qid];
+        else if (Number.isFinite(Number(raw))) state.essayScores[qid] = Number(raw);
+        saveState(); renderResults(); renderPalette();
+        return;
+      }
+      if (state.submitted) return;
+      if ((t.dataset.type === "fill" || t.dataset.type === "essay") && t.dataset.qid) {
+        state.answers[t.dataset.qid] = t.value;
+        if (t.dataset.type === "essay") {
+          const cntEl = document.getElementById(`essay_count_${t.dataset.qid}`);
+          if (cntEl) {
+            const tr = t.value.trim();
+            cntEl.textContent = `${tr ? tr.split(/\s+/).length : 0} từ • ${t.value.length} ký tự`;
+          }
+        }
+        saveState(); renderHeaderMeta(); renderPalette();
+      }
+    });
+
+    els.questionsContainer.addEventListener("click", (e) => {
+      const flagBtn = e.target.closest("[data-flag-qid]");
+      if (flagBtn) { toggleFlag(flagBtn.dataset.flagQid); return; }
+
+      const symBtn = e.target.closest("[data-insert-sym]");
+      if (symBtn && !state.submitted) {
+        const ta = document.getElementById(symBtn.dataset.targetEssay);
+        if (!ta || ta.disabled) return;
+        const sym = symBtn.dataset.insertSym;
+        const start = ta.selectionStart ?? ta.value.length;
+        const end = ta.selectionEnd ?? ta.value.length;
+        ta.value = ta.value.slice(0, start) + sym + ta.value.slice(end);
+        ta.focus();
+        ta.selectionStart = ta.selectionEnd = start + sym.length;
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        return;
+      }
+
+      const tplBtn = e.target.closest("[data-insert-tpl]");
+      if (tplBtn && !state.submitted) {
+        const ta = document.getElementById(tplBtn.dataset.insertTpl);
+        if (!ta || ta.disabled) return;
+        const tpl = "Tóm tắt:\n\nCông thức áp dụng:\n\nThay số:\n\nĐáp số: ";
+        ta.value = ta.value.trim() ? ta.value + "\n\n" + tpl : tpl;
+        ta.focus();
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+        showToast("Đã chèn khung trình bày bài giải.");
+      }
+    });
+
+    // Submit & Warning Modals
+    els.submitBtn.addEventListener("click", openSubmitModal);
+    els.cancelSubmitBtn.addEventListener("click", () => els.submitModal.classList.add("hidden"));
+    els.confirmSubmitBtn.addEventListener("click", finalizeSubmit);
+    els.ackWarningBtn.addEventListener("click", () => els.warningModal.classList.add("hidden"));
+    els.kickedCloseBtn.addEventListener("click", () => {
+      els.kickedModal.classList.add("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    els.retryDriveUploadBtn.addEventListener("click", () => sendSubmissionToGoogleDrive(false));
+
+    // Teacher / Admin PIN Authentication
+    let pendingAdminAction = null;
+
+    function requireTeacherPin(action) {
+      if (state.isAdminSession) {
+        runAdminAction(action);
+        return;
+      }
+      pendingAdminAction = action;
+      els.pinVerifyInput.value = "";
+      els.pinErrorMsg.classList.add("hidden");
+      els.pinModal.classList.remove("hidden");
+      setTimeout(() => els.pinVerifyInput.focus(), 50);
+    }
+
+    function runAdminAction(action) {
+      state.isAdminSession = true;
+      saveState();
+      renderAll();
+      if (action === "openAdminModal") {
+        openAdminModal();
+      } else if (action === "viewResults") {
+        showToast("👑 Đã mở khóa xem điểm, chấm tự luận và lời giải chi tiết.");
+      }
+    }
+
+    els.confirmPinBtn.addEventListener("click", () => {
+      const entered = (els.pinVerifyInput.value || "").trim();
+      if (hashPin(entered) === APP_CONFIG.adminPinHash) {
+        const act = pendingAdminAction;
+        pendingAdminAction = null;
+        els.pinModal.classList.add("hidden");
+        runAdminAction(act);
+      } else {
+        els.pinErrorMsg.classList.remove("hidden");
+      }
+    });
+    els.cancelPinBtn.addEventListener("click", () => { pendingAdminAction = null; els.pinModal.classList.add("hidden"); });
+    els.pinVerifyInput.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); els.confirmPinBtn.click(); } });
+
+    els.startAdminLinkBtn.addEventListener("click", () => requireTeacherPin("openAdminModal"));
+    els.footerAdminBtn.addEventListener("click", () => requireTeacherPin("openAdminModal"));
+    els.adminUnlockResultsBtn.addEventListener("click", () => requireTeacherPin("viewResults"));
+    els.openAdminPanelFromResultBtn.addEventListener("click", () => requireTeacherPin("openAdminModal"));
+
+    function renderAdminModal() {
+      const curUrl = getDriveWebhookUrl();
+      els.adminWebhookInput.value = curUrl;
+      els.adminWebhookStatus.textContent = APP_CONFIG.driveWebhookUrl
+        ? "✅ Đã gắn cố định URL Google Drive trong mã nguồn HTML."
+        : (curUrl ? "ℹ️ Đang dùng URL lưu tạm trên trình duyệt này." : "⚠️ Chưa cấu hình URL Google Apps Script.");
+
+      const attempts = readAttempts();
+      const keys = Object.keys(attempts);
+      els.adminAttemptCount.textContent = `${keys.length} thí sinh`;
+      if (keys.length === 0) {
+        els.adminAttemptList.innerHTML = `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-slate-500">Chưa có thí sinh nào nộp bài trên thiết bị này.</div>`;
+      } else {
+        els.adminAttemptList.innerHTML = keys.map((k) => {
+          const rec = attempts[k];
+          return `
+            <div class="p-2.5 rounded-lg bg-white border border-slate-200 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-slate-900">${esc(rec.name || "Thí sinh")} ${rec.className ? "(" + esc(rec.className) + ")" : ""} — <span class="font-mono text-[#0f766e]">${esc(rec.phone || k)}</span></div>
+                <div class="text-slate-500">Nộp lúc: ${esc(rec.submittedAt || "")} • Điểm TN: <b>${rec.diemTN ?? rec.diemTong ?? "—"}</b> • Vi phạm: ${rec.violations || 0}</div>
+              </div>
+              <button type="button" data-unlock-phone="${esc(k)}" class="px-2.5 py-1 rounded-md border border-rose-300 bg-rose-50 text-rose-700 font-semibold hover:bg-rose-100 shrink-0">Gỡ khóa máy này</button>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function openAdminModal() {
+      renderAdminModal();
+      els.adminModal.classList.remove("hidden");
+    }
+
+    els.closeAdminModalBtn.addEventListener("click", () => els.adminModal.classList.add("hidden"));
+    els.doneAdminModalBtn.addEventListener("click", () => els.adminModal.classList.add("hidden"));
+    els.saveAdminWebhookBtn.addEventListener("click", async () => {
+      const val = (els.adminWebhookInput.value || "").trim();
+      if (val && !val.startsWith("https://script.google.com/")) {
+        els.adminWebhookStatus.textContent = "❌ URL phải bắt đầu bằng https://script.google.com/...";
+        return;
+      }
+      try { localStorage.setItem(WEBHOOK_LOCAL_KEY, val); } catch (e) {}
+      els.adminWebhookStatus.textContent = val ? "✅ Đã lưu URL Google Apps Script trên máy này." : "Đã xóa URL tạm.";
+      showToast("Đã cập nhật cấu hình Google Drive.");
+    });
+
+    els.adminAttemptList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-unlock-phone]");
+      if (!btn) return;
+      const key = btn.dataset.unlockPhone;
+      const attempts = readAttempts();
+      delete attempts[key];
+      writeAttempts(attempts);
+      if (normalizePhone(state.candidatePhone) === key) {
+        state = createInitialState(exam);
+        state.isAdminSession = true;
+        saveState();
+      }
+      renderAdminModal();
+      renderAll();
+      showToast(`Đã gỡ khóa thiết bị cho SĐT ${key}.`);
+    });
+
+    els.reviewModeAllBtn.addEventListener("click", () => { state.reviewOnlyWrong = false; state.viewMode = "list"; renderAll(); });
+    els.reviewModeWrongBtn.addEventListener("click", () => { state.reviewOnlyWrong = true; state.viewMode = "list"; renderAll(); });
+
+    els.exportCsvBtn.addEventListener("click", () => {
+      if (!state.isAdminSession) return;
+      const sb = computeScoreBreakdown();
+      const rows = [
+        ["Họ tên", "Lớp", "Số điện thoại", "Điểm TN", "Điểm TL", "Tổng điểm", "Vi phạm", "Thời điểm nộp"],
+        [state.candidateName, state.candidateClass, state.candidatePhone, sb.diemTN, sb.diemTL, sb.diemTong, state.violations || 0, state.submittedAt]
+      ];
+      const csv = "\uFEFF" + rows.map((r) => r.map((c) => `"${String(c ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `diem_${APP_CONFIG.examId}_${normalizePhone(state.candidatePhone) || "thisinh"}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      showToast("Đã xuất phiếu điểm CSV.");
+    });
+
+    els.printReportBtn.addEventListener("click", () => { if (state.isAdminSession) window.print(); });
+    els.adminUpdateDriveBtn.addEventListener("click", async () => {
+      if (!state.isAdminSession) return;
+      const ok = await sendSubmissionToGoogleDrive(true);
+      if (ok) showToast("✅ Đã cập nhật điểm tự luận lên Google Drive!");
+    });
+
+    // UX Preferences, Calculator, Scratchpad
+    function applyUxPrefs() {
+      document.body.classList.remove("font-scale-sm", "font-scale-lg", "font-scale-xl");
+      if (state.fontScale === 0) document.body.classList.add("font-scale-sm");
+      else if (state.fontScale === 2) document.body.classList.add("font-scale-lg");
+      else if (state.fontScale === 3) document.body.classList.add("font-scale-xl");
+      document.body.classList.toggle("theme-sepia", Boolean(state.sepiaTheme));
+      els.themeToggleBtn.textContent = state.sepiaTheme ? "Nền sáng" : "Nền dịu mắt";
+      els.soundToggleBtn.textContent = state.soundEnabled ? "Âm báo: BẬT" : "Âm báo: TẮT";
+      els.questionsContainer.classList.add("anti-copy");
+      if (document.activeElement !== els.scratchTextarea) els.scratchTextarea.value = state.scratchText || "";
+    }
+
+    els.fontDecBtn.addEventListener("click", () => { state.fontScale = Math.max(0, (state.fontScale ?? 1) - 1); saveState(); applyUxPrefs(); });
+    els.fontIncBtn.addEventListener("click", () => { state.fontScale = Math.min(3, (state.fontScale ?? 1) + 1); saveState(); applyUxPrefs(); });
+    els.themeToggleBtn.addEventListener("click", () => { state.sepiaTheme = !state.sepiaTheme; saveState(); applyUxPrefs(); });
+    els.soundToggleBtn.addEventListener("click", () => { state.soundEnabled = !state.soundEnabled; saveState(); applyUxPrefs(); if (state.soundEnabled) playBeep(660, 120); });
+
+    els.fullscreenBtn.addEventListener("click", () => {
+      try {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {});
+        else document.exitFullscreen && document.exitFullscreen().catch(() => {});
+      } catch (e) {}
+    });
+
+    els.toggleCalcBtn.addEventListener("click", () => els.calcPanel.classList.toggle("hidden"));
+    els.closeCalcBtn.addEventListener("click", () => els.calcPanel.classList.add("hidden"));
+    els.calcKeys.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-key]");
+      if (!btn) return;
+      const k = btn.dataset.key;
+      if (k === "C") els.calcDisplay.value = "";
+      else if (k === "DEL") els.calcDisplay.value = els.calcDisplay.value.slice(0, -1);
+      else if (k === "=") {
+        const expr = els.calcDisplay.value.trim();
+        if (!expr || !/^[0-9+\-*/().\s]+$/.test(expr)) { els.calcDisplay.value = "Lỗi"; return; }
+        try {
+          const val = Function(`"use strict";return (${expr})`)();
+          els.calcDisplay.value = Number.isFinite(val) ? String(Number(val.toFixed(8))) : "Lỗi";
+        } catch (err) { els.calcDisplay.value = "Lỗi"; }
+      } else {
+        if (els.calcDisplay.value === "Lỗi") els.calcDisplay.value = "";
+        els.calcDisplay.value += k;
+      }
+    });
+
+    els.toggleScratchBtn.addEventListener("click", () => els.scratchPanel.classList.toggle("hidden"));
+    els.closeScratchBtn.addEventListener("click", () => els.scratchPanel.classList.add("hidden"));
+    els.clearScratchBtn.addEventListener("click", () => { state.scratchText = ""; els.scratchTextarea.value = ""; saveState(); });
+    els.scratchTextarea.addEventListener("input", () => { state.scratchText = els.scratchTextarea.value; saveState(); });
+
+    // Mobile Palette Drawer & Touch Swipe
+    function openMobilePalette() {
+      els.paletteSidebar.classList.remove("hidden");
+      els.mobilePaletteBackdrop.classList.remove("hidden");
+    }
+    function closeMobilePalette() {
+      if (window.innerWidth < 1024) els.paletteSidebar.classList.add("hidden");
+      els.mobilePaletteBackdrop.classList.add("hidden");
+    }
+    els.closeMobilePaletteBtn.addEventListener("click", closeMobilePalette);
+    els.mobilePaletteBackdrop.addEventListener("click", closeMobilePalette);
+    els.mPaletteBtn.addEventListener("click", openMobilePalette);
+    els.mPrevBtn.addEventListener("click", () => els.prevBtn.click());
+    els.mNextBtn.addEventListener("click", () => els.nextBtn.click());
+    els.mFlagBtn.addEventListener("click", () => els.flagCurrentBtn.click());
+    els.mobilePaletteToggle.addEventListener("click", () => {
+      if (els.paletteSidebar.classList.contains("hidden")) openMobilePalette();
+      else closeMobilePalette();
+    });
+
+    let touchStartX = 0, touchStartY = 0, ignoreSwipe = false;
+    els.questionsContainer.addEventListener("touchstart", (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      ignoreSwipe = Boolean(e.target.closest("table, .data-table, input, select, textarea, .passage-box, mjx-container, svg"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    els.questionsContainer.addEventListener("touchend", (e) => {
+      if (ignoreSwipe || state.viewMode !== "single" || !e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 75 && Math.abs(dy) < 45) {
+        if (dx < 0 && state.currentIndex < exam.questions.length - 1) els.nextBtn.click();
+        else if (dx > 0 && state.currentIndex > 0) els.prevBtn.click();
+      }
+    }, { passive: true });
+
+    // Keyboard shortcuts on PC
+    document.addEventListener("keydown", (e) => {
+      if (isEditableTarget(e.target) || isAnyModalOpen()) return;
+      if (state.viewMode !== "single") return;
+      if (e.key === "ArrowLeft") els.prevBtn.click();
+      else if (e.key === "ArrowRight") els.nextBtn.click();
+      else if (e.key.toLowerCase() === "f") els.flagCurrentBtn.click();
+    });
+
+    // Init
+    loadState();
+    applyUxPrefs();
+    renderAll();
+    startTimer();
+  </script>
+</body>
+</html>

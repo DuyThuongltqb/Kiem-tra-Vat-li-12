@@ -1,0 +1,405 @@
+{
+  "title": "Bài kiểm tra định kỳ — Môn Vật lí 12 (25 câu • 10 điểm)",
+  "durationMinutes": 45,
+  "sections": [
+    {
+      "id": "part1",
+      "name": "Phần I: Trắc nghiệm nhiều phương án lựa chọn (16 câu × 0,25đ = 4,0đ)",
+      "short": "Phần I"
+    },
+    {
+      "id": "part2",
+      "name": "Phần II: Câu trắc nghiệm đúng sai (2 câu × 1,0đ = 2,0đ)",
+      "short": "Phần II"
+    },
+    {
+      "id": "part3",
+      "name": "Phần III: Câu trắc nghiệm trả lời ngắn (4 câu × 0,25đ = 1,0đ)",
+      "short": "Phần III"
+    },
+    {
+      "id": "part4",
+      "name": "Phần IV: Tự luận (3 câu × 1,0đ = 3,0đ)",
+      "short": "Phần IV"
+    }
+  ],
+  "questions": [
+    {
+      "id": "p1_q1",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong quá trình đẳng nhiệt của một lượng khí lí tưởng xác định, đại lượng nào sau đây <b>không đổi</b>?",
+      "options": [
+        "Thể tích \\(V\\).",
+        "Áp suất \\(p\\).",
+        "Tích \\(pV\\).",
+        "Khối lượng riêng."
+      ],
+      "answer": 2,
+      "explain": "Định luật Boyle: khi \\(T = \\text{const}\\) thì \\(pV = \\text{const}\\)."
+    },
+    {
+      "id": "p1_q2",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đơn vị của nhiệt dung riêng trong hệ SI là:",
+      "options": [
+        "\\(\\text{J/kg}\\).",
+        "\\(\\text{J/(kg}\\cdot\\text{K)}\\).",
+        "\\(\\text{J/K}\\).",
+        "\\(\\text{W/m}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(c = \\frac{Q}{m\\Delta T}\\) có đơn vị \\(\\text{J/(kg}\\cdot\\text{K)}\\)."
+    },
+    {
+      "id": "p1_q3",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Ở \\(27^\\circ\\text{C}\\), nhiệt độ tuyệt đối tương ứng là:",
+      "options": [
+        "\\(246\\,\\text{K}\\).",
+        "\\(300\\,\\text{K}\\).",
+        "\\(327\\,\\text{K}\\).",
+        "\\(273\\,\\text{K}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(T = 27 + 273 = 300\\,\\text{K}\\)."
+    },
+    {
+      "id": "p1_q4",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hệ thức đúng của nguyên lí I nhiệt động lực học (quy ước \\(Q\\), \\(A\\) là nhiệt lượng và công hệ nhận được) là:",
+      "options": [
+        "\\(\\Delta U = A - Q\\).",
+        "\\(\\Delta U = A + Q\\).",
+        "\\(\\Delta U = Q - A\\).",
+        "\\(\\Delta U = -A - Q\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(\\Delta U = A + Q\\)."
+    },
+    {
+      "id": "p1_q5",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sự chuyển trực tiếp từ thể rắn sang thể khí gọi là:",
+      "options": [
+        "Nóng chảy.",
+        "Ngưng tụ.",
+        "Thăng hoa.",
+        "Bay hơi."
+      ],
+      "answer": 2,
+      "explain": "Rắn chuyển thẳng sang khí là sự thăng hoa."
+    },
+    {
+      "id": "p1_q6",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Trong hệ tọa độ \\((p, V)\\), đường đẳng nhiệt của khí lí tưởng là:",
+      "options": [
+        "Đường thẳng đi qua gốc tọa độ.",
+        "Đường thẳng song song trục \\(OV\\).",
+        "Nhánh hyperbol.",
+        "Đường parabol."
+      ],
+      "answer": 2,
+      "explain": "Vì \\(p = \\frac{\\text{const}}{V}\\) nên đồ thị là nhánh hyperbol."
+    },
+    {
+      "id": "p1_q7",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đơn vị SI của cảm ứng từ \\(\\vec{B}\\) là:",
+      "options": [
+        "Vêbe (Wb).",
+        "Tesla (T).",
+        "Henri (H).",
+        "Jun (J)."
+      ],
+      "answer": 1,
+      "explain": "Cảm ứng từ đo bằng Tesla (T)."
+    },
+    {
+      "id": "p1_q8",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đoạn dây dài \\(\\ell\\) mang dòng điện \\(I\\) đặt vuông góc với \\(\\vec{B}\\). Lực từ tác dụng lên đoạn dây có độ lớn:",
+      "options": [
+        "\\(F = BI\\ell\\).",
+        "\\(F = \\frac{BI}{\\ell}\\).",
+        "\\(F = 0\\).",
+        "\\(F = BI\\ell^2\\)."
+      ],
+      "answer": 0,
+      "explain": "\\(F = BI\\ell\\sin 90^\\circ = BI\\ell\\)."
+    },
+    {
+      "id": "p1_q9",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Từ thông qua một khung dây phẳng diện tích \\(S\\) đặt trong từ trường đều \\(\\vec{B}\\) là:",
+      "options": [
+        "\\(\\Phi = BS\\sin\\alpha\\).",
+        "\\(\\Phi = BS\\cos\\alpha\\).",
+        "\\(\\Phi = BS\\tan\\alpha\\).",
+        "\\(\\Phi = \\frac{B}{S}\\cos\\alpha\\)."
+      ],
+      "answer": 1,
+      "explain": "Với \\(\\alpha = (\\vec{n}, \\vec{B})\\), \\(\\Phi = BS\\cos\\alpha\\)."
+    },
+    {
+      "id": "p1_q10",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Sóng điện từ trong chân không là:",
+      "options": [
+        "Sóng dọc.",
+        "Sóng ngang.",
+        "Sóng cơ học.",
+        "Không truyền được."
+      ],
+      "answer": 1,
+      "explain": "Sóng điện từ là sóng ngang và truyền được trong chân không."
+    },
+    {
+      "id": "p1_q11",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hạt nhân \\(^{14}_{6}\\text{C}\\) có số neutron bằng:",
+      "options": [
+        "6.",
+        "8.",
+        "14.",
+        "20."
+      ],
+      "answer": 1,
+      "explain": "\\(N = A - Z = 14 - 6 = 8\\)."
+    },
+    {
+      "id": "p1_q12",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Tia \\(\\beta^-\\) có bản chất là dòng các hạt:",
+      "options": [
+        "Electron.",
+        "Proton.",
+        "Neutron.",
+        "Hạt nhân Heli."
+      ],
+      "answer": 0,
+      "explain": "Tia \\(\\beta^-\\) là dòng electron (\\(^{0}_{-1}e\\))."
+    },
+    {
+      "id": "p1_q13",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Đại lượng đặc trưng cho mức độ bền vững của hạt nhân là:",
+      "options": [
+        "Số khối \\(A\\).",
+        "Số proton \\(Z\\).",
+        "Năng lượng liên kết riêng.",
+        "Khối lượng hạt nhân."
+      ],
+      "answer": 2,
+      "explain": "Năng lượng liên kết riêng càng lớn, hạt nhân càng bền vững."
+    },
+    {
+      "id": "p1_q14",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Hệ thức liên hệ giữa chu kì bán rã \\(T\\) và hằng số phóng xạ \\(\\lambda\\) là:",
+      "options": [
+        "\\(T = \\frac{\\ln 2}{\\lambda}\\).",
+        "\\(T = \\lambda\\ln 2\\).",
+        "\\(T = \\frac{1}{\\lambda}\\).",
+        "\\(\\lambda = T\\ln 2\\)."
+      ],
+      "answer": 0,
+      "explain": "\\(T = \\frac{\\ln 2}{\\lambda}\\)."
+    },
+    {
+      "id": "p1_q15",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Truyền nhiệt lượng \\(200\\,\\text{J}\\) cho khối khí, khí thực hiện công \\(80\\,\\text{J}\\). Độ biến thiên nội năng của khí là:",
+      "options": [
+        "\\(280\\,\\text{J}\\).",
+        "\\(120\\,\\text{J}\\).",
+        "\\(-120\\,\\text{J}\\).",
+        "\\(80\\,\\text{J}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(\\Delta U = A + Q = -80 + 200 = 120\\,\\text{J}\\)."
+    },
+    {
+      "id": "p1_q16",
+      "section": "part1",
+      "type": "mcq",
+      "points": 0.25,
+      "prompt": "Máy biến áp lí tưởng có \\(N_1 = 1000\\) vòng, \\(N_2 = 200\\) vòng, đặt \\(U_1 = 220\\,\\text{V}\\) thì \\(U_2\\) bằng:",
+      "options": [
+        "\\(1100\\,\\text{V}\\).",
+        "\\(44\\,\\text{V}\\).",
+        "\\(22\\,\\text{V}\\).",
+        "\\(88\\,\\text{V}\\)."
+      ],
+      "answer": 1,
+      "explain": "\\(U_2 = U_1 \\frac{N_2}{N_1} = 220 \\cdot \\frac{200}{1000} = 44\\,\\text{V}\\)."
+    },
+    {
+      "id": "p2_q1",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "passageTitle": "Thí nghiệm đun nóng nước bằng ấm siêu tốc",
+      "passage": "Một ấm siêu tốc công suất \\(P = 1400\\,\\text{W}\\) đun \\(1{,}0\\,\\text{kg}\\) nước từ \\(20^\\circ\\text{C}\\) đến \\(100^\\circ\\text{C}\\). Nhiệt dung riêng của nước \\(c = 4200\\,\\text{J/(kg}\\cdot\\text{K)}\\), bỏ qua hao phí.",
+      "prompt": "Xét tính Đúng/Sai của từng mệnh đề sau (mỗi ý đúng 0,25 điểm):",
+      "statements": [
+        {
+          "text": "Độ tăng nhiệt độ của nước là \\(80\\,\\text{K}\\).",
+          "answer": true
+        },
+        {
+          "text": "Nhiệt lượng nước thu vào là \\(336\\,\\text{kJ}\\).",
+          "answer": true
+        },
+        {
+          "text": "Thời gian đun sôi nước là \\(4\\,\\text{phút}\\).",
+          "answer": true
+        },
+        {
+          "text": "Nếu có hao phí nhiệt ra môi trường thì thời gian đun sôi ngắn hơn \\(4\\,\\text{phút}\\).",
+          "answer": false
+        }
+      ],
+      "explain": "\\(Q = 1{,}0 \\cdot 4200 \\cdot 80 = 336\\,\\text{kJ}\\); \\(t = Q/P = 240\\,\\text{s} = 4\\,\\text{phút}\\). Có hao phí thì thời gian dài hơn."
+    },
+    {
+      "id": "p2_q2",
+      "section": "part2",
+      "type": "tf",
+      "points": 1,
+      "passageTitle": "Nén đẳng nhiệt một lượng khí lí tưởng",
+      "passage": "Một xi lanh chứa \\(4\\,\\text{lít}\\) khí lí tưởng ở \\(p_1 = 1{,}5\\,\\text{atm}\\), \\(t = 27^\\circ\\text{C}\\). Nén chậm để thể tích còn \\(1{,}5\\,\\text{lít}\\) ở nhiệt độ không đổi.",
+      "prompt": "Xét tính Đúng/Sai của từng mệnh đề sau (mỗi ý đúng 0,25 điểm):",
+      "statements": [
+        {
+          "text": "Quá trình này tuân theo định luật Boyle.",
+          "answer": true
+        },
+        {
+          "text": "Áp suất sau khi nén là \\(p_2 = 4{,}0\\,\\text{atm}\\).",
+          "answer": true
+        },
+        {
+          "text": "Động năng tịnh tiến trung bình của phân tử khí tăng lên.",
+          "answer": false
+        },
+        {
+          "text": "Mật độ phân tử khí tăng khi thể tích giảm.",
+          "answer": true
+        }
+      ],
+      "explain": "\\(p_2 = \\frac{1{,}5 \\cdot 4}{1{,}5} = 4{,}0\\,\\text{atm}\\). Vì \\(T\\) không đổi nên động năng tịnh tiến trung bình không đổi."
+    },
+    {
+      "id": "p3_q1",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Tính nhiệt lượng (đơn vị kJ) cần để làm nóng chảy hoàn toàn \\(0{,}5\\,\\text{kg}\\) nước đá ở \\(0^\\circ\\text{C}\\) (\\(\\lambda = 3{,}34\\cdot 10^5\\,\\text{J/kg}\\)).",
+      "placeholder": "Ví dụ: 167",
+      "answer": [
+        "167"
+      ],
+      "numericTolerance": 0.5,
+      "explain": "\\(Q = m\\lambda = 0{,}5 \\cdot 3{,}34\\cdot 10^5 = 167\\,\\text{kJ}\\)."
+    },
+    {
+      "id": "p3_q2",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Một lượng khí lí tưởng có thể tích \\(6\\,\\text{lít}\\) ở \\(300\\,\\text{K}\\). Nung nóng đẳng áp đến \\(400\\,\\text{K}\\). Thể tích khí lúc sau bằng bao nhiêu lít?",
+      "placeholder": "Nhập số...",
+      "answer": [
+        "8"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(V_2 = 6 \\cdot \\frac{400}{300} = 8\\,\\text{lít}\\)."
+    },
+    {
+      "id": "p3_q3",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Đoạn dây dài \\(0{,}4\\,\\text{m}\\) mang dòng điện \\(5\\,\\text{A}\\) đặt vuông góc trong từ trường đều \\(0{,}2\\,\\text{T}\\). Độ lớn lực từ bằng bao nhiêu N?",
+      "placeholder": "Ví dụ: 0,4",
+      "answer": [
+        "0.4",
+        "0,4"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(F = BI\\ell = 0{,}2 \\cdot 5 \\cdot 0{,}4 = 0{,}4\\,\\text{N}\\)."
+    },
+    {
+      "id": "p3_q4",
+      "section": "part3",
+      "type": "fill",
+      "points": 0.25,
+      "prompt": "Từ thông qua một vòng dây giảm đều từ \\(0{,}6\\,\\text{Wb}\\) xuống \\(0{,}1\\,\\text{Wb}\\) trong \\(0{,}2\\,\\text{s}\\). Suất điện động cảm ứng có độ lớn bao nhiêu V?",
+      "placeholder": "Ví dụ: 2,5",
+      "answer": [
+        "2.5",
+        "2,5"
+      ],
+      "numericTolerance": 0.01,
+      "explain": "\\(|e_c| = \\frac{|0{,}1 - 0{,}6|}{0{,}2} = 2{,}5\\,\\text{V}\\)."
+    },
+    {
+      "id": "p4_q1",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một bình kín chứa \\(2\\,\\text{mol}\\) khí lí tưởng ở nhiệt độ \\(27^\\circ\\text{C}\\) và áp suất \\(p_1 = 2\\cdot 10^5\\,\\text{Pa}\\). Nung nóng đẳng tích khí đến nhiệt độ \\(127^\\circ\\text{C}\\). Tính áp suất \\(p_2\\) của khí và nêu rõ quá trình đã áp dụng.",
+      "placeholder": "Trình bày tóm tắt, công thức áp dụng và đáp số...",
+      "explain": "Đổi: \\(T_1 = 300\\,\\text{K}\\), \\(T_2 = 400\\,\\text{K}\\) (0,25đ). Quá trình đẳng tích: \\(\\frac{p_1}{T_1} = \\frac{p_2}{T_2}\\) (0,25đ). Thay số: \\(p_2 = 2\\cdot 10^5 \\cdot \\frac{400}{300} \\approx 2{,}67\\cdot 10^5\\,\\text{Pa}\\) (0,5đ)."
+    },
+    {
+      "id": "p4_q2",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Một khung dây gồm \\(N = 50\\) vòng, diện tích mỗi vòng \\(S = 100\\,\\text{cm}^2\\) đặt vuông góc với vectơ cảm ứng từ \\(\\vec{B}\\) của từ trường đều. Trong \\(0{,}1\\,\\text{s}\\), cảm ứng từ tăng đều từ \\(0\\) đến \\(0{,}4\\,\\text{T}\\). Tính độ biến thiên từ thông và độ lớn suất điện động cảm ứng trong khung.",
+      "placeholder": "Trình bày công thức tính ΔΦ và |ec|...",
+      "explain": "Đổi \\(S = 0{,}01\\,\\text{m}^2\\). \\(\\Delta\\Phi = N \\cdot \\Delta B \\cdot S = 50 \\cdot 0{,}4 \\cdot 0{,}01 = 0{,}2\\,\\text{Wb}\\) (0,5đ). \\(|e_c| = \\frac{|\\Delta\\Phi|}{\\Delta t} = \\frac{0{,}2}{0{,}1} = 2\\,\\text{V}\\) (0,5đ)."
+    },
+    {
+      "id": "p4_q3",
+      "section": "part4",
+      "type": "essay",
+      "points": 1,
+      "prompt": "Ban đầu có \\(m_0 = 8\\,\\text{g}\\) chất phóng xạ có chu kì bán rã \\(T = 4\\,\\text{ngày}\\). Tính khối lượng chất phóng xạ <b>còn lại</b> và khối lượng <b>đã bị phân rã</b> sau thời gian \\(t = 12\\,\\text{ngày}\\).",
+      "placeholder": "Trình bày công thức và kết quả cho cả hai ý...",
+      "explain": "Ta có \\(t = 12\\,\\text{ngày} = 3T\\) (0,25đ). Khối lượng còn lại: \\(m = m_0 \\cdot 2^{-t/T} = 8 \\cdot 2^{-3} = 1\\,\\text{g}\\) (0,5đ). Khối lượng đã phân rã: \\(\\Delta m = m_0 - m = 7\\,\\text{g}\\) (0,25đ)."
+    }
+  ]
+}
